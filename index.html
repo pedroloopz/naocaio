@@ -22,12 +22,13 @@ a:focus-visible{outline:3px solid #14213d;outline-offset:2px}
 </head>
 <body>
 <main id="app" tabindex="-1"></main>
+<div id="fala" aria-live="assertive" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <template id="modelo">
 <div style="width: 100%; height: 100%; box-sizing: border-box; background: #ffffff; color: #14213d; font-family: Onest, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
 
 <sc-if value="{{intro}}">
 <div style="flex: 1; background: #fbf4e1 repeating-linear-gradient(transparent 0 35px, #dfe6ea 35px 36px); color: #14213d; padding: 28px 24px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
-<div style="display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.3px"><span style="flex: 1; font-size: 25px; letter-spacing: -0.8px">Não Caio</span><sc-if value="{{full}}"><button onClick="{{openGrave}}" aria-label="Cemitério das pegadinhas" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #0f3596; color: #ffffff; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V10a6 6 0 0 1 12 0v10M3 20h18M12 9v6M9.5 11h5"></path></svg></button></sc-if><button onClick="{{openSet}}" aria-label="Ajustes" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #0f3596; color: #ffffff; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"></path><circle cx="16" cy="7" r="2.6"></circle><circle cx="8" cy="17" r="2.6"></circle></svg></button></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.3px"><span style="flex: 1; font-size: 25px; letter-spacing: -0.8px">Não Caio</span><sc-if value="{{full}}"><button onClick="{{openHist}}" aria-label="História e novidades" style="position: relative; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #0f3596; color: #ffffff; display: grid; place-items: center; cursor: pointer"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v14C7 18.500 10 19 12 20.500c2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zM12 6.500v14"></path></svg><sc-if value="{{temNova}}"><span style="position: absolute; right: -4px; top: -4px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: #ffe11a; border: 2.5px solid #14213d"></span></sc-if></button><button onClick="{{openGrave}}" aria-label="Cemitério das pegadinhas" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #0f3596; color: #ffffff; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V10a6 6 0 0 1 12 0v10M3 20h18M12 9v6M9.5 11h5"></path></svg></button></sc-if><button onClick="{{openSet}}" aria-label="Ajustes" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #0f3596; color: #ffffff; display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"></path><circle cx="16" cy="7" r="2.6"></circle><circle cx="8" cy="17" r="2.6"></circle></svg></button></div>
 <div style="display: flex; flex-direction: column; gap: 22px">
 <h1 style="margin: 0; font-size: 38px; line-height: 1.08; font-weight: 800; letter-spacing: -1.3px; text-wrap: balance">Você já faz questões. Agora <span style="background: linear-gradient(transparent 12%, #ffe11a 12% 92%, transparent 92%); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 6px; margin: 0 -6px">pare de cair nas pegadinhas.</span></h1>
 <div style="background: #ffffff; color: #14213d; border-radius: 20px; padding: 18px 20px; font-size: 20px; line-height: 1.6; font-weight: 600; position: relative; transform: rotate(-2deg); box-shadow: 0 6px 0 #14213d">{{ex0}} <span style="text-decoration: line-through; text-decoration-color: #b3260f; text-decoration-thickness: 3px; color: #b3260f">{{ex1}}</span> <span style="background: #ffe11a; border-radius: 6px; padding: 2px 7px">{{ex2}}</span> {{ex3}}
@@ -40,7 +41,8 @@ a:focus-visible{outline:3px solid #14213d;outline-offset:2px}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 16px; font-weight: 700">Concurso da SEDF 2027. LDB, ECA, Inclusão e Maria da Penha.</div>
-<button onClick="{{start}}" style="margin-top: 2px; height: 60px; box-sizing: border-box; border: 3px solid #14213d; border-radius: 16px; background: #ffe11a; color: #14213d; box-shadow: 0 5px 0 #14213d; font-size: 19px; font-weight: 800; cursor: pointer">Hoje eu não caio</button>
+<button onClick="{{start}}" style="margin-top: 2px; height: 60px; box-sizing: border-box; border: 3px solid #14213d; border-radius: 16px; background: #ffe11a; color: #14213d; box-shadow: 0 5px 0 #14213d; font-size: 19px; font-weight: 800; cursor: pointer">{{startLabel}}</button>
+<sc-if value="{{today1}}"><div style="font-size: 16px; line-height: 1.35; font-weight: 700; text-align: center; margin-top: 4px">{{today1}}</div></sc-if><sc-if value="{{askDay}}"><button onClick="{{openSet}}" style="min-height: 44px; margin: 0; padding: 0; border: 0; background: transparent; color: #1746c7; font-size: 16px; font-weight: 700; cursor: pointer">Quando é a sua prova?</button></sc-if>
 <button onClick="{{offer}}" style="margin-top: 5px; height: 52px; border: 0; border-radius: 16px; background: #0f3596; color: #ffffff; font-size: 17px; font-weight: 700; cursor: pointer">Quero testar o app no Android</button>
 <div style="font-size: 13px; line-height: 1.4; text-align: center">Independente, sem vínculo com órgãos ou bancas. <a href="privacidade.html" style="display: inline-block; padding: 6px 4px">Privacidade</a></div>
 </div>
@@ -48,7 +50,8 @@ a:focus-visible{outline:3px solid #14213d;outline-offset:2px}
 </sc-if>
 
 <sc-if value="{{setting}}">
-<div style="flex: 1; background: #fbf4e1; padding: 26px 20px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="flex: 1; min-height: 0; background: #fbf4e1; display: flex; flex-direction: column">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 26px 20px 14px; display: flex; flex-direction: column; gap: 10px">
 <h1 style="margin: 0 0 6px; font-size: 32px; font-weight: 800; letter-spacing: -0.8px">Ajustes</h1>
 <button onClick="{{flipCalm}}" aria-pressed="{{calm}}" style="width: 100%; min-height: 58px; border: 0; border-radius: 16px; background: #ffffff; color: #14213d; padding: 7px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; cursor: pointer"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 700">Sem relógio</span><span style="font-size: 14px; line-height: 1.3; color: #4b5164">Responda no seu tempo, sem bônus de rapidez</span></span><span style="flex: none; width: 52px; height: 30px; box-sizing: border-box; border-radius: 15px; padding: 4px; display: flex; {{calmStyle}}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #ffffff"></span></span></button>
 <button onClick="{{flipBig}}" aria-pressed="{{big2}}" style="width: 100%; min-height: 58px; border: 0; border-radius: 16px; background: #ffffff; color: #14213d; padding: 7px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; cursor: pointer"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 700">Letra maior</span><span style="font-size: 14px; line-height: 1.3; color: #4b5164">Aumenta frases, opções e explicações</span></span><span style="flex: none; width: 52px; height: 30px; box-sizing: border-box; border-radius: 15px; padding: 4px; display: flex; {{big2Style}}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #ffffff"></span></span></button>
@@ -56,13 +59,43 @@ a:focus-visible{outline:3px solid #14213d;outline-offset:2px}
 <button onClick="{{flipQuiet}}" aria-pressed="{{loud}}" style="width: 100%; min-height: 58px; border: 0; border-radius: 16px; background: #ffffff; color: #14213d; padding: 7px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; cursor: pointer"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 700">Provocações da Banquinha</span><span style="font-size: 14px; line-height: 1.3; color: #4b5164">Ela comenta cada resposta sua</span></span><span style="flex: none; width: 52px; height: 30px; box-sizing: border-box; border-radius: 15px; padding: 4px; display: flex; {{loudStyle}}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #ffffff"></span></span></button>
 <sc-if value="{{full}}"><div style="border-radius: 16px; background: #ffffff; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px"><label for="dia" style="font-size: 17px; font-weight: 700">Dia da prova</label><input id="dia" type="date" value="{{examDay}}" onChange="{{setDay}}" style="min-height: 44px; border: 2px solid #d9cda9; border-radius: 10px; padding: 0 8px; font-family: inherit; font-size: 16px; color: #14213d; background: #ffffff"></div>
 </sc-if>
-<div style="display: flex; gap: 8px">
-<button onClick="{{wipe}}" style="flex: 1; min-height: 52px; border: 0; border-radius: 14px; background: #ffffff; color: #a3200b; font-size: 15px; font-weight: 700; cursor: pointer">Apagar meus dados</button>
-</div>
+<sc-if value="{{full}}"><button onClick="{{openHist}}" style="width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer; color: #1746c7">História e novidades</button></sc-if>
+<button onClick="{{openPriv}}" style="width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer; color: #1746c7">Privacidade</button>
+<button onClick="{{wipe}}" style="width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer; color: #a3200b">{{wipeLabel}}</button>
 <div style="font-size: 15px; line-height: 1.4; color: #22335c">{{note}}</div>
-<div style="flex: 1"></div>
-<div style="font-size: 14px; line-height: 1.4; color: #4b5164">{{repText}}</div>
-<button onClick="{{home}}" style="height: 58px; border: 0; border-radius: 16px; background: #14213d; color: #ffffff; box-shadow: 0 5px 0 #8fa9ea; font-size: 18px; font-weight: 700; cursor: pointer">Pronto</button>
+</div>
+<div style="flex: none; padding: 10px 20px 26px; display: flex; flex-direction: column"><button onClick="{{home}}" style="height: 58px; border: 0; border-radius: 16px; background: #14213d; color: #ffffff; box-shadow: 0 5px 0 #8fa9ea; font-size: 18px; font-weight: 700; cursor: pointer">Pronto</button>
+</div>
+</div>
+</sc-if>
+
+
+
+<sc-if value="{{priv}}">
+<div style="flex: 1; min-height: 0; background: #fbf4e1; display: flex; flex-direction: column">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 26px 22px 14px; font-size: 16px; line-height: 1.5"><h1 style="margin: 0 0 8px; font-size: 28px; line-height: 1.15">Política de privacidade</h1>
+<p style="margin: 0 0 8px">Vale para o aplicativo Não Caio e para este site. Atualizada em 23 de dezembro de 2026.</p>
+<h2 style="margin: 20px 0 4px; font-size: 18px">Em resumo</h2>
+<p style="margin: 0 0 8px">O Não Caio não pede cadastro, não mostra anúncios e não rastreia você. Seu progresso fica no seu aparelho e, se o backup do Android estiver ligado, também na sua própria conta Google. Nós não temos acesso a ele.</p>
+<h2 style="margin: 20px 0 4px; font-size: 18px">O que fica no seu aparelho</h2>
+<ul style="margin: 0; padding-left: 20px"><li>Suas respostas, seus pontos e os tipos de pegadinha em que você caiu.</li><li>Suas escolhas em Ajustes e o dia da prova, se você preencher.</li><li>A data em que cada frase deve voltar para você.</li></ul>
+<p style="margin: 0 0 8px">Esses dados não são enviados para nós. Para apagar, toque em Ajustes e duas vezes em "Apagar meus dados". Suas escolhas de som, letra e relógio continuam.</p>
+<h2 style="margin: 20px 0 4px; font-size: 18px">Se você avisar um erro</h2>
+<p style="margin: 0 0 8px">"Achei um erro" abre o seu aplicativo de e-mail com a frase já escrita. Você vê tudo e decide se envia. Se enviar, recebemos o texto e o seu endereço de e-mail, usados só para corrigir a frase e responder.</p>
+<h2 style="margin: 20px 0 4px; font-size: 18px">Cópia na sua conta Google</h2>
+<p style="margin: 0 0 8px">No aplicativo, o Android pode copiar seu progresso para a sua conta Google, para você não perder tudo ao trocar de celular ou reinstalar. Quem controla essa cópia é você, na parte de backup das configurações do Android. No site não existe essa cópia: o progresso fica só no navegador.</p>
+<h2 style="margin: 20px 0 4px; font-size: 18px">Inscrição para testar o aplicativo</h2>
+<p style="margin: 0 0 8px">Quem se oferece para testar informa um e-mail do Google. Usamos esse e-mail só para liberar o teste na Play Store e falar sobre ele. Não vendemos nem repassamos a terceiros. A inscrição é guardada no Google, que presta o serviço de formulário e de loja. Apagamos os e-mails em até 30 dias depois do fim do teste, ou antes, se você pedir.</p>
+<h2 style="margin: 20px 0 4px; font-size: 18px">Serviços de terceiros</h2>
+<p style="margin: 0 0 8px">Este site é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, por segurança. O aplicativo é distribuído pela Google Play, que segue a política de privacidade do Google.</p>
+<h2 style="margin: 20px 0 4px; font-size: 18px">Seus direitos</h2>
+<p style="margin: 0 0 8px">Pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode pedir acesso, correção ou exclusão dos seus dados. Escreva para pedroloopz@gmail.com.</p>
+<h2 style="margin: 20px 0 4px; font-size: 18px">Mudanças</h2>
+<p style="margin: 0 0 8px">Se esta política mudar, a nova versão aparece aqui, com a data. Se o aplicativo passar a vender conteúdo, explicaremos antes quais dados a compra envolve.</p>
+<h2 style="margin: 20px 0 4px; font-size: 18px">Independência</h2>
+<p style="margin: 0 0 8px">O Não Caio é um projeto independente. Não tem vínculo com a Secretaria de Educação do Distrito Federal, com o Governo do Distrito Federal nem com bancas de concurso.</p>
+</div>
+<div style="flex: none; padding: 10px 20px 26px; display: flex; flex-direction: column"><button onClick="{{backSet}}" style="height: 58px; border: 0; border-radius: 16px; background: #14213d; color: #ffffff; box-shadow: 0 5px 0 #8fa9ea; font-size: 18px; font-weight: 700; cursor: pointer">Pronto</button></div>
 </div>
 </sc-if>
 
@@ -99,23 +132,24 @@ a:focus-visible{outline:3px solid #14213d;outline-offset:2px}
 <button onClick="{{mute}}" aria-label="{{muteLabel}}" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #14213d; color: #ffffff; display: grid; place-items: center; cursor: pointer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"></path><path d="{{soundPath}}"></path></svg></button>
 </div>
 </div>
-<sc-if value="{{hasClock}}"><div style="height: 10px; border-radius: 5px; background: #14213d"><div style="height: 10px; border-radius: 5px; background: {{barColor}}; width: {{barW}}"></div></div></sc-if>
+<sc-if value="{{first}}"><div style="font-size: 15px; line-height: 1.2; font-weight: 700">Sem pressa nesta primeira.</div></sc-if><sc-if value="{{hasClock}}"><div style="height: 10px; border-radius: 5px; background: #14213d"><div style="height: 10px; border-radius: 5px; background: {{barColor}}; width: {{barW}}"></div></div></sc-if>
 <div style="display: flex; gap: 6px"><sc-for list="{{dots}}" as="d"><div style="flex: 1; height: 8px; border-radius: 4px; background: {{d.bg}}"></div></sc-for></div>
 </div>
 
-<div style="flex: 1; position: relative; overflow: hidden; background: {{areaBg}}; padding: 24px 16px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: 1; position: relative; overflow: hidden; background: {{areaBg}}; padding: {{topo}} 16px 0; display: flex; flex-direction: column; gap: {{vao}}">
 <svg width="380" height="380" viewBox="0 0 54 54" aria-hidden="true" style="position: absolute; right: -86px; bottom: -50px; opacity: 0.32; transform: rotate(-10deg)"><path d="{{iconPath}}" fill="none" stroke="{{liftColor}}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <div style="position: relative; padding: 0 4px; display: flex; align-items: center; gap: 14px">
-<svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true" style="flex: none; transform: rotate(-5deg)"><rect width="54" height="54" rx="16" fill="{{iconBg}}"></rect><path d="{{iconPath}}" fill="none" stroke="{{iconInk}}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="{{icone}}" height="{{icone}}" viewBox="0 0 54 54" aria-hidden="true" style="flex: none; transform: rotate(-5deg)"><rect width="54" height="54" rx="16" fill="{{iconBg}}"></rect><path d="{{iconPath}}" fill="none" stroke="{{iconInk}}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<div style="font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.6px">{{modeName}}</div>
-<div style="font-size: 16px; font-weight: 500; color: #22335c">{{hint}}</div>
+<div style="font-size: {{modoF}}; line-height: 1.15; font-weight: 800; letter-spacing: -0.6px">{{modeName}}</div>
+<div style="font-size: {{dicaF}}; font-weight: 500; color: #22335c">{{hint}}</div>
 </div>
 </div>
 
-<div style="position: relative; flex: 1; padding-bottom: 236px; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<div style="position: relative; flex: 1; padding-bottom: 236px; display: flex; flex-direction: column; justify-content: center; gap: {{vao}}">
+<div style="margin-bottom: -6px; padding: 0 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; line-height: 1.3; font-weight: 700; color: #14213d"><span style="background: #14213d; color: #ffffff; border-radius: 8px; padding: 3px 9px">{{law}}</span><sc-if value="{{hasPart}}"><span>{{part}}</span></sc-if></div>
 <sc-if value="{{hasCtx}}">
-<div style="background: {{headBg}}; color: {{headInk}}; border-radius: 20px; padding: 14px 20px 16px; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; font-weight: 700">{{ctxLabel}}</div><div style="font-size: 21px; line-height: 1.35; font-weight: 700">{{ctxText}}</div></div>
+<div style="border-left: 5px solid #14213d; padding: 2px 4px 2px 12px; font-size: {{ctxSize}}; line-height: 1.35; font-weight: 600">{{ctxText}}</div>
 </sc-if>
 <sc-if value="{{isPasso}}">
 <div style="display: flex; flex-direction: column; gap: {{passoG}}">
@@ -139,15 +173,16 @@ a:focus-visible{outline:3px solid #14213d;outline-offset:2px}
 </sc-if>
 
 <sc-if value="{{hasOps}}">
-<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: {{opVao}}">
 <sc-for list="{{ops}}" as="o">
-<button onClick="{{o.tap}}" style="width: 100%; min-height: 62px; border: 0; border-radius: 16px; padding: 11px 18px; font-size: {{opSize}}; line-height: 1.3; font-weight: 600; text-align: left; cursor: pointer; {{o.size}}; {{o.look}}">{{o.text}}</button>
+<button onClick="{{o.tap}}" style="width: 100%; min-height: {{opAlt}}; border: 0; border-radius: 16px; padding: {{opPad}}; font-size: {{opSize}}; line-height: 1.3; font-weight: 600; text-align: left; cursor: pointer; {{o.size}}; {{o.look}}">{{o.text}}</button>
 </sc-for>
 </div>
 </sc-if>
 </div>
 </div>
 
+<sc-if value="{{warn}}"><div role="status" style="position: absolute; left: 20px; right: 20px; top: 104px; z-index: 3; background: #14213d; color: #ffffff; border-radius: 14px; padding: 14px 16px; font-size: 16px; line-height: 1.35; font-weight: 700; text-align: center">Voltar de novo sai. Esta rodada se perde.</div></sc-if>
 <sc-if value="{{showNone}}">
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px 28px"><button onClick="{{sayRight}}" style="width: 100%; height: 62px; border: 0; border-radius: 18px; background: #14213d; color: #ffffff; box-shadow: 0 5px 0 #8fa9ea; font-size: 18px; font-weight: 700; cursor: pointer">Não tem pegadinha</button></div>
 </sc-if>
@@ -169,7 +204,7 @@ a:focus-visible{outline:3px solid #14213d;outline-offset:2px}
 <div style="position: absolute; right: 22px; top: 62px"><sc-if value="{{fLaugh}}"><div style="width: 96px; height: 111px; margin-top: 2px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 8 180 208" role="img" aria-label="Banquinha: rindo" style="display: block; width: 100%; height: 100%"><g transform="rotate(7 120 196)"><path d="M74 70L160 34" stroke="#fff" stroke-width="25" stroke-linecap="round" fill="none"/><circle cx="120" cy="56" r="29" data-f="#17153b" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/><rect x="48" y="74" width="144" height="124" rx="38" data-f="#b3a6ff" fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"/></g><g transform="rotate(7 120 196)"><path d="M71.2 71.2L84.6 59.1L89.2 70.1z" fill="#ffe9c9"/><path d="M71.2 71.2L75.9 66.7L77.7 71.0z" fill="#e0391c"/><path d="M84.6 59.1L144.8 33.9L149.4 44.9L89.2 70.1z" fill="#ffc933"/><path d="M144.8 33.9L150.3 31.6L154.9 42.6L149.4 44.9z" fill="#c9c4ee"/><path d="M150.3 31.6L159.9 28.6L163.8 37.8L154.9 42.6z" fill="#ff9c85"/><circle cx="120" cy="56" r="29" fill="#17153b"/><path d="M103 52q15-17 33-7M106 66q15-12 30-5" stroke="#4a3ed0" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect x="48" y="74" width="144" height="124" rx="38" fill="#b3a6ff" stroke="#17153b" stroke-width="6"/><path d="M55 96A38 38 0 0 1 86 74H154A38 38 0 0 1 185 96Q152 83 120 87Q88 83 55 96z" fill="#17153b" stroke="#17153b" stroke-width="4" stroke-linejoin="round"/><path d="M75 140q15 -15 30 0" stroke="#17153b" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M135 140q15 -15 30 0" stroke="#17153b" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M70 108Q86 98 104 108" stroke="#17153b" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M170 108Q154 98 136 108" stroke="#17153b" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M96 166q24 5 48 0q-2 25-24 25t-24-25z" fill="#17153b" stroke="#17153b" stroke-width="5" stroke-linejoin="round"/><path d="M106 187q14-9 27 0q-5 5-13 5t-14-5z" fill="#ff9c85"/><path d="M101 167.500q19 3.500 38 0l-1 6q-18 3-36 0z" fill="#fff"/></g></svg></div></sc-if><sc-if value="{{fMad}}"><div style="width: 96px; height: 111px; margin-top: 2px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 8 180 208" role="img" aria-label="Banquinha: furiosa" style="display: block; width: 100%; height: 100%"><g transform="rotate(0 120 196)"><path d="M74 70L160 34" stroke="#fff" stroke-width="25" stroke-linecap="round" fill="none"/><circle cx="120" cy="56" r="29" data-f="#17153b" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/><rect x="48" y="74" width="144" height="124" rx="38" data-f="#b3a6ff" fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"/></g><g transform="rotate(0 120 196)"><path d="M71.2 71.2L84.6 59.1L89.2 70.1z" fill="#ffe9c9"/><path d="M71.2 71.2L75.9 66.7L77.7 71.0z" fill="#e0391c"/><path d="M84.6 59.1L144.8 33.9L149.4 44.9L89.2 70.1z" fill="#ffc933"/><path d="M144.8 33.9L150.3 31.6L154.9 42.6L149.4 44.9z" fill="#c9c4ee"/><path d="M150.3 31.6L159.9 28.6L163.8 37.8L154.9 42.6z" fill="#ff9c85"/><circle cx="120" cy="56" r="29" fill="#17153b"/><path d="M103 52q15-17 33-7M106 66q15-12 30-5" stroke="#4a3ed0" stroke-width="4.5" stroke-linecap="round" fill="none"/><rect x="48" y="74" width="144" height="124" rx="38" fill="#b3a6ff" stroke="#17153b" stroke-width="6"/><path d="M55 96A38 38 0 0 1 86 74H154A38 38 0 0 1 185 96Q152 83 120 87Q88 83 55 96z" fill="#17153b" stroke="#17153b" stroke-width="4" stroke-linejoin="round"/><ellipse cx="90" cy="138" rx="19" ry="19" fill="#fff" stroke="#17153b" stroke-width="4"/><circle cx="90" cy="140" r="6" fill="#17153b"/><circle cx="93" cy="137" r="2.6" fill="#fff"/><ellipse cx="150" cy="138" rx="19" ry="19" fill="#fff" stroke="#17153b" stroke-width="4"/><circle cx="150" cy="140" r="6" fill="#17153b"/><circle cx="153" cy="137" r="2.6" fill="#fff"/><path d="M66 100L108 124" stroke="#17153b" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M174 100L132 124" stroke="#17153b" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M94 182q0-16 14-16h24q14 0 14 16q0 5-6 5h-40q-6 0-6-5z" fill="#fff" stroke="#17153b" stroke-width="5"/><path d="M95 177h50M108 167v19M120 167v19M132 167v19" stroke="#17153b" stroke-width="3" fill="none"/></g></svg></div></sc-if></div>
 <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.4px">{{endTop}}</div>
 <div style="position: relative; align-self: flex-start; margin: 4px 0 6px -4px; padding: 8px 32px 10px 26px"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible"><path d="M150 8C95-4 20 6 6 44c-10 34 48 54 104 50 52-4 88-24 84-54C190 12 140 2 92 8" fill="none" stroke="{{endPen}}" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg><h1 style="position: relative; margin: 0; font-size: 58px; line-height: 1; font-weight: 800; letter-spacing: -2px; white-space: nowrap">{{endBoard}}</h1></div>
-<div style="font-size: 17px; line-height: 1.35; font-weight: 700">{{endSay}}</div>
+<div style="font-size: 17px; line-height: 1.35; font-weight: 700; padding-right: 112px">{{endSay}}</div>
 <div style="font-size: 15px; line-height: 1.4; font-weight: 500">{{endSub}}</div>
 </div>
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 18px 20px 18px; display: flex; flex-direction: column; gap: 20px">
@@ -187,12 +222,13 @@ a:focus-visible{outline:3px solid #14213d;outline-offset:2px}
 <div style="flex: none; display: flex; flex-direction: column; gap: 2px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><h2 style="margin: 0; font-size: 20px; font-weight: 800">Seu ponto fraco</h2><sc-if value="{{full}}"><button onClick="{{openGrave}}" style="min-height: 44px; margin: -8px 0; padding: 0; border: 0; background: transparent; color: #1746c7; font-size: 16px; font-weight: 700; cursor: pointer">Cemitério</button></sc-if></div>
 <div style="font-size: 16px; line-height: 1.45">{{weak}} {{evo}}</div>
-<button onClick="{{share}}" style="align-self: flex-start; min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: transparent; color: #1746c7; font-size: 17px; font-weight: 700; cursor: pointer">{{shareLabel}}</button>
+
 </div>
 </div>
 <div style="flex: none; padding: 12px 20px 22px; display: flex; flex-direction: column; gap: 14px; border-top: 2px solid #efe6cc">
 <button onClick="{{goMain}}" style="height: 60px; box-sizing: border-box; border: 3px solid #14213d; border-radius: 16px; background: #ffe11a; color: #14213d; box-shadow: 0 5px 0 #14213d; font-size: 18px; font-weight: 800; cursor: pointer">{{mainLabel}}</button>
-<div style="display: flex; gap: 12px"><sc-if value="{{canNew}}"><button onClick="{{start}}" style="flex: 1; height: 54px; border: 0; border-radius: 16px; background: #14213d; color: #ffffff; box-shadow: 0 5px 0 #8fa9ea; font-size: 17px; font-weight: 700; cursor: pointer">Nova rodada</button></sc-if><button onClick="{{sudden}}" style="flex: 1; height: 54px; border: 0; border-radius: 16px; background: #14213d; color: #ffffff; box-shadow: 0 5px 0 #8fa9ea; font-size: 17px; font-weight: 700; cursor: pointer">Morte súbita</button></div>
+<sc-if value="{{hasRow}}"><div style="display: flex; gap: 12px"><sc-if value="{{canNew}}"><button onClick="{{start}}" style="flex: 1; height: 54px; border: 0; border-radius: 16px; background: #14213d; color: #ffffff; box-shadow: 0 5px 0 #8fa9ea; font-size: 17px; font-weight: 700; cursor: pointer">Nova rodada</button></sc-if><button onClick="{{sudden}}" style="flex: 1; height: 54px; border: 0; border-radius: 16px; background: #14213d; color: #ffffff; box-shadow: 0 5px 0 #8fa9ea; font-size: 17px; font-weight: 700; cursor: pointer">Morte súbita</button></div></sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: -4px 4px -12px"><button onClick="{{share}}" style="min-height: 48px; padding: 0; border: 0; background: transparent; color: #1746c7; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer">{{shareLabel}}</button><button onClick="{{out}}" style="flex: none; min-width: 60px; min-height: 48px; padding: 0; border: 0; background: transparent; color: #1746c7; font-size: 16px; font-weight: 700; text-align: right; cursor: pointer">Início</button></div>
 <button onClick="{{offer}}" style="height: 50px; border: 0; border-radius: 16px; background: #0f3596; color: #ffffff; font-size: 17px; font-weight: 700; cursor: pointer">Quero testar o app no Android</button>
 </div>
 </sc-if>
@@ -203,7 +239,7 @@ a:focus-visible{outline:3px solid #14213d;outline-offset:2px}
 <h1 style="margin: 0; font-size: 38px; line-height: 1.08; font-weight: 800; letter-spacing: -1.3px; text-wrap: balance">Ajude a tirar o emprego da Banquinha</h1>
 <div style="font-size: 18px; line-height: 1.45">Você joga antes de todo mundo e avisa onde o app falhou.</div></div>
 <div style="display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.35; font-weight: 600">
-<div style="display: flex; align-items: center; gap: 12px"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true" style="flex: none"><circle cx="13" cy="13" r="13" fill="#ffe11a"></circle><path d="M7.5 13.5l4 4 7.5-8.5" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>146 pegadinhas da SEDF para professor</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true" style="flex: none"><circle cx="13" cy="13" r="13" fill="#ffe11a"></circle><path d="M7.5 13.5l4 4 7.5-8.5" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>428 pegadinhas da SEDF para professor</span></div>
 <div style="display: flex; align-items: center; gap: 12px"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true" style="flex: none"><circle cx="13" cy="13" r="13" fill="#ffe11a"></circle><path d="M7.5 13.5l4 4 7.5-8.5" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>De graça e sem anúncios</span></div>
 <div style="display: flex; align-items: center; gap: 12px"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true" style="flex: none"><circle cx="13" cy="13" r="13" fill="#ffe11a"></circle><path d="M7.5 13.5l4 4 7.5-8.5" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Precisa de celular Android e conta Google</span></div>
 <div style="display: flex; align-items: center; gap: 12px"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true" style="flex: none"><circle cx="13" cy="13" r="13" fill="#ffe11a"></circle><path d="M7.5 13.5l4 4 7.5-8.5" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Fique 14 dias no teste e jogue quando puder</span></div>
@@ -219,39 +255,30 @@ class DCLogic{constructor(p){this.props=p||{}}setState(o){Object.assign(this.sta
 
 /* p: trechos da frase com a pegadinha; t: trecho trocado; f: o certo; a: outra opcao errada; k: tipo; d: dificuldade */
 const FS = [
-{"c": "s0001", "g": "sedf", "v": 1, "p": ["A educação básica obrigatória", "vai dos", "6 aos 14 anos."], "t": 2, "f": "4 aos 17 anos.", "a": "0 aos 17 anos.", "k": "Troca de número", "d": 1, "w": "Base: LDB, art. 4º, I."},
-{"c": "s0016", "g": "sedf", "v": 1, "p": ["Para a aprovação,", "a frequência mínima é de", "60%."], "t": 2, "f": "75%.", "a": "85%.", "k": "Troca de número", "d": 1, "w": "Conta sobre o total de horas letivas. Base: LDB, art. 24, VI."},
-{"c": "s0019", "g": "sedf", "v": 1, "p": ["Na avaliação contínua,", "valem mais os resultados", "das provas finais."], "t": 2, "f": "ao longo do período.", "a": "do último bimestre.", "k": "Troca de conceito", "d": 2, "w": "Base: LDB, art. 24, V."},
-{"c": "s0035", "g": "sedf", "v": 1, "p": ["Em regra, a formação geral", "do ensino médio tem no mínimo", "1.800 horas."], "t": 2, "f": "2.400 horas.", "a": "3.000 horas.", "k": "Troca de número", "d": 2, "w": "Com formação técnica, são 2.100. Base: LDB, art. 35-C."},
-{"c": "s0051", "g": "sedf", "v": 1, "p": ["O ingresso no magistério público", "é por concurso de provas", "ou títulos."], "t": 2, "f": "e títulos.", "a": "e entrevista.", "k": "Troca de conceito", "d": 2, "w": "Base: LDB, art. 67, I."},
-{"c": "s0053", "g": "sedf", "v": 1, "p": ["A União aplica no ensino", "25%", "dos impostos, no mínimo."], "t": 1, "f": "18%", "a": "15%", "k": "Troca de número", "d": 1, "w": "Os 25% são de estados, DF e municípios. Base: LDB, art. 69."},
-{"c": "s0055", "g": "sedf", "v": 1, "p": ["Merenda escolar", "conta", "como manutenção do ensino."], "t": 1, "f": "não conta", "a": "conta pela metade", "k": "Troca de conceito", "d": 2, "w": "É programa suplementar de alimentação. Base: LDB, art. 71, IV."},
-{"c": "s0032", "g": "sedf", "v": 1, "p": ["No ensino religioso", "da escola pública, o proselitismo é", "permitido."], "t": 2, "f": "proibido.", "a": "recomendado.", "k": "Troca de conceito", "d": 1, "w": "Base: LDB, art. 33."},
-{"c": "s0046", "g": "sedf", "v": 1, "p": ["Na educação bilíngue de surdos,", "o português escrito é a", "primeira língua."], "t": 2, "f": "segunda língua.", "a": "língua optativa.", "k": "Troca de conceito", "d": 2, "w": "Base: LDB, art. 60-A."},
-{"c": "s0022", "g": "sedf", "v": 1, "p": ["A história afro-brasileira", "é ministrada", "só em História."], "t": 2, "f": "em todo o currículo.", "a": "só em novembro.", "k": "Exagero", "d": 2, "w": "Em especial em Arte, Literatura e História. Base: LDB, art. 26-A, § 2º."},
-{"c": "s0074", "g": "sedf", "v": 1, "p": ["A criança que comete", "ato infracional recebe medida", "socioeducativa."], "t": 2, "f": "de proteção.", "a": "de internação.", "k": "Troca de conceito", "d": 2, "w": "A socioeducativa é para adolescente. Base: ECA, art. 105."},
-{"c": "s0076", "g": "sedf", "v": 1, "p": ["A internação provisória,", "antes da sentença, dura até", "30 dias."], "t": 2, "f": "45 dias.", "a": "90 dias.", "k": "Troca de número", "d": 1, "w": "Base: ECA, art. 108."},
-{"c": "s0088", "g": "sedf", "v": 1, "p": ["Cada Conselho Tutelar", "é composto de", "7 membros."], "t": 2, "f": "5 membros.", "a": "3 membros.", "k": "Troca de número", "d": 1, "w": "Base: ECA, art. 132."},
-{"c": "s0090", "g": "sedf", "v": 1, "p": ["Quem tem mais de", "18 anos", "já atende à idade para", "ser conselheiro tutelar."], "t": 1, "f": "21 anos", "a": "16 anos", "k": "Troca de número", "d": 2, "w": "Base: ECA, art. 133, II."},
-{"c": "s0063", "g": "sedf", "v": 1, "p": ["Faltas e evasão vão", "ao Conselho Tutelar", "no primeiro dia."], "t": 2, "f": "esgotados os recursos escolares.", "a": "no fim do ano letivo.", "k": "Troca de conceito", "d": 2, "w": "Base: ECA, art. 56, II."},
-{"c": "s0100", "g": "sedf", "v": 1, "p": ["Prédio sem rampa", "é barreira", "urbanística."], "t": 2, "f": "arquitetônica.", "a": "atitudinal.", "k": "Troca de conceito", "d": 2, "w": "Urbanística é a da rua. Base: LBI, art. 3º, IV."},
-{"c": "s0111", "g": "sedf", "v": 1, "p": ["A curatela", "alcança", "o direito ao voto."], "t": 1, "f": "não alcança", "a": "suspende", "k": "Troca de conceito", "d": 2, "w": "Base: LBI, art. 85, § 1º."},
-{"c": "s0107", "g": "sedf", "v": 1, "p": ["Quem auxilia na higiene", "e na alimentação do aluno é o", "intérprete educacional."], "t": 2, "f": "profissional de apoio escolar.", "a": "professor da sala de recursos.", "k": "Troca de conceito", "d": 2, "w": "Base: LBI, art. 3º, XIII."},
-{"c": "s0129", "g": "sedf", "v": 1, "p": ["Com o pedido em mãos,", "o juiz decide em até", "24 horas."], "t": 2, "f": "48 horas.", "a": "5 dias.", "k": "Troca de número", "d": 1, "w": "Base: Lei Maria da Penha, art. 18."},
-{"c": "s0123", "g": "sedf", "v": 1, "p": ["Calúnia, difamação e injúria", "são violência", "psicológica."], "t": 2, "f": "moral.", "a": "patrimonial.", "k": "Troca de conceito", "d": 1, "w": "Base: Lei Maria da Penha, art. 7º, V."}
+{"c": "s0001", "g": "sedf", "v": 1, "p": ["Dos 6 aos 14 anos,", "a educação básica", "é obrigatória."], "t": 0, "f": "Dos 4 aos 17 anos,", "a": "Dos 0 aos 17 anos,", "k": "Troca de número", "d": 1, "w": "O fundamental começa aos 6, mas a obrigação começa aos 4. Base: LDB, art. 4º, I.", "m": "LDB (Lei 9.394)", "e": "Conhecimentos específicos"},
+{"c": "s0016", "g": "sedf", "v": 1, "p": ["É de", "60%", "das horas letivas", "a frequência mínima para aprovação."], "t": 1, "f": "75%", "a": "85%", "k": "Troca de número", "d": 1, "w": "Conta sobre o total de horas letivas. Base: LDB, art. 24, VI.", "m": "LDB (Lei 9.394)", "e": "Conhecimentos específicos"},
+{"c": "s0019", "g": "sedf", "v": 1, "p": ["A prova final", "vale mais na avaliação", "contínua do aluno."], "t": 0, "f": "O resultado ao longo do período", "a": "O último bimestre", "k": "Troca de conceito", "d": 2, "w": "O percurso vale mais que uma prova só. Base: LDB, art. 24, V.", "m": "LDB (Lei 9.394)", "e": "Conhecimentos específicos"},
+{"c": "s0022", "g": "sedf", "v": 1, "p": ["Só em História", "se ministra a cultura", "afro-brasileira e indígena."], "t": 0, "f": "Em todo o currículo", "a": "Só no mês de novembro", "k": "Exagero", "d": 2, "w": "Em especial em Arte, Literatura e História. Base: LDB, art. 26-A, § 2º.", "m": "LDB (Lei 9.394)", "e": "Conhecimentos específicos"},
+{"c": "s0032", "g": "sedf", "v": 1, "p": ["É", "permitido", "o proselitismo", "no ensino religioso", "da escola pública."], "t": 1, "f": "proibido", "a": "recomendado", "k": "Troca de conceito", "d": 1, "w": "A aula respeita a diversidade religiosa. Base: LDB, art. 33.", "m": "LDB (Lei 9.394)", "e": "Conhecimentos específicos"},
+{"c": "s0035", "g": "sedf", "v": 1, "p": ["Em regra, a formação geral", "do ensino médio tem no mínimo", "1.800 horas."], "t": 2, "f": "2.400 horas.", "a": "2.100 horas.", "k": "Troca de número", "d": 2, "w": "Com formação técnica, são 2.100. Base: LDB, art. 35-C.", "m": "LDB (Lei 9.394)", "e": "Conhecimentos específicos"},
+{"c": "s0046", "g": "sedf", "v": 1, "p": ["É", "primeira língua", "o português escrito", "na educação bilíngue de surdos."], "t": 1, "f": "segunda língua", "a": "língua optativa", "k": "Troca de conceito", "d": 2, "w": "A primeira língua é a Libras. Base: LDB, art. 60-A.", "m": "LDB (Lei 9.394)", "e": "Conhecimentos específicos"},
+{"c": "s0051", "g": "sedf", "v": 1, "p": ["Por concurso de provas", "ou títulos,", "ingressa-se no magistério público."], "t": 1, "f": "e títulos,", "a": "e entrevista,", "k": "Troca de conceito", "d": 2, "w": "Só títulos ou só entrevista não bastam. Base: LDB, art. 67, I.", "m": "LDB (Lei 9.394)", "e": "Conhecimentos específicos"},
+{"c": "s0053", "g": "sedf", "v": 1, "p": ["A União aplica no ensino", "25%", "dos impostos, no mínimo."], "t": 1, "f": "18%", "a": "15%", "k": "Troca de número", "d": 1, "w": "Os 25% são de estados, DF e municípios. Base: LDB, art. 69.", "m": "LDB (Lei 9.394)", "e": "Conhecimentos específicos"},
+{"c": "s0055", "g": "sedf", "v": 1, "p": ["Merenda escolar", "conta", "como manutenção do ensino."], "t": 1, "f": "não conta", "a": "conta pela metade", "k": "Troca de conceito", "d": 2, "w": "É programa suplementar de alimentação. Base: LDB, art. 71, IV.", "m": "LDB (Lei 9.394)", "e": "Conhecimentos específicos"},
+{"c": "s0062", "g": "sedf", "v": 1, "p": ["O grêmio estudantil", "recebe da escola o aviso", "de maus-tratos contra alunos."], "t": 0, "f": "O Conselho Tutelar", "a": "A supervisão de ensino", "k": "Troca de órgão", "d": 1, "w": "O dever é do dirigente da escola. Base: ECA, art. 56, I.", "m": "ECA (Lei 8.069)", "e": "Conhecimentos específicos"},
+{"c": "s0063", "g": "sedf", "v": 1, "p": ["No primeiro dia,", "faltas e evasão vão", "ao Conselho Tutelar."], "t": 0, "f": "Esgotados os recursos,", "a": "No fim do ano letivo,", "k": "Troca de conceito", "d": 2, "w": "A escola tenta resolver antes de avisar. Base: ECA, art. 56, II.", "m": "ECA (Lei 8.069)", "e": "Conhecimentos específicos"},
+{"c": "s0065", "g": "sedf", "v": 1, "p": ["É", "permitido", "aos pais usar castigo físico", "moderado para educar."], "t": 1, "f": "proibido", "a": "recomendado", "k": "Troca de conceito", "d": 1, "w": "A lei também proíbe tratamento cruel ou degradante. Base: ECA, art. 18-A.", "m": "ECA (Lei 8.069)", "e": "Conhecimentos específicos"},
+{"c": "s0088", "g": "sedf", "v": 1, "p": ["Com", "sete membros,", "cada Conselho Tutelar", "é escolhido pela população."], "t": 1, "f": "cinco membros,", "a": "nove membros,", "k": "Troca de número", "d": 1, "w": "O número é o mesmo em toda cidade. Base: ECA, art. 132.", "m": "ECA (Lei 8.069)", "e": "Conhecimentos específicos"},
+{"c": "s0090", "g": "sedf", "v": 1, "p": ["O candidato a conselheiro tutelar", "precisa ter mais de", "18 anos", "de idade."], "t": 2, "f": "21 anos", "a": "16 anos", "k": "Troca de número", "d": 2, "w": "Exigem-se também idoneidade e morar no município. Base: ECA, art. 133, II.", "m": "ECA (Lei 8.069)", "e": "Conhecimentos específicos"},
+{"c": "s0100", "g": "sedf", "v": 1, "p": ["Barreira urbanística", "é a falta de rampa", "dentro do prédio."], "t": 0, "f": "Barreira arquitetônica", "a": "Barreira atitudinal", "k": "Troca de conceito", "d": 2, "w": "Urbanística é a da rua. Base: LBI, art. 3º, IV.", "m": "Inclusão, LBI (Lei 13.146)", "e": "Conhecimentos complementares"},
+{"c": "s0107", "g": "sedf", "v": 1, "p": ["O intérprete educacional", "auxilia na higiene", "e na alimentação do aluno."], "t": 0, "f": "O profissional de apoio escolar", "a": "O professor da sala de recursos", "k": "Troca de conceito", "d": 2, "w": "O professor do AEE cuida do ensino, não da higiene. Base: LBI, art. 3º, XIII.", "m": "Inclusão, LBI (Lei 13.146)", "e": "Conhecimentos complementares"},
+{"c": "s0111", "g": "sedf", "v": 1, "p": ["A curatela", "alcança", "o direito ao voto."], "t": 1, "f": "não alcança", "a": "suspende", "k": "Troca de conceito", "d": 2, "w": "A curatela só alcança patrimônio e negócios. Base: LBI, art. 85, § 1º.", "m": "Inclusão, LBI (Lei 13.146)", "e": "Conhecimentos complementares"},
+{"c": "s0123", "g": "sedf", "v": 1, "p": ["Violência psicológica", "é o nome da calúnia,", "da difamação e da injúria."], "t": 0, "f": "Violência moral", "a": "Violência patrimonial", "k": "Troca de conceito", "d": 1, "w": "As três ofendem a honra. Base: Lei Maria da Penha, art. 7º, V.", "m": "Lei Maria da Penha (11.340)", "e": "Conhecimentos básicos"},
+{"c": "s0129", "g": "sedf", "v": 1, "p": ["Na Maria da Penha,", "o juiz tem", "24 horas", "para decidir o pedido."], "t": 2, "f": "48 horas", "a": "5 dias", "k": "Troca de número", "d": 1, "w": "A polícia também tem 48 horas para enviar. Base: Lei Maria da Penha, art. 18.", "m": "Lei Maria da Penha (11.340)", "e": "Conhecimentos básicos"}
 ];
 /* seja a banca: so a primeira opcao deixa a frase errada */
-const BS = [
-
-];
 /* ache o passo: t e a linha em que o erro comeca */
-const PS = [
-
-];
 /* leia: c e o texto, p e o que a banca afirma sobre ele */
-const TX = [
-
-];
 const JAB = {
   'Troca de conceito': ['Parecido não é igual.', 'Troquei o nome. Você nem piscou.'],
   'Troca de órgão': ['Sigla é tudo igual, né?', 'Mandou para a repartição errada.'],
@@ -262,7 +289,6 @@ const JAB = {
   'Extrapolação': ['Isso não estava no texto.', 'Você leu o que queria ler.'],
 };
 const TYPES = ['Troca de conceito', 'Troca de órgão', 'Troca de número', 'Exagero', 'Norma-padrão', 'Erro de conta', 'Extrapolação', 'Desconfiança à toa'];
-const PLAN = ['ache', 'conserte', 'certa', 'duelo', 'banca', 'passo', 'texto'];
 const NAMES = { ache: ['Ache', 'Toque no trecho que a banca trocou'], conserte: ['Conserte', 'Qual opção deixa a frase certa?'], duelo: ['Duelo', 'Só uma é verdadeira. Qual?'], banca: ['Seja a banca', 'Qual troca deixa a frase errada?'], passo: ['Ache o passo', 'Em que linha o erro começa?'], texto: ['Leia', 'Toque no que o texto não disse'] };
 /* cada prova usa os grupos g de frases; ex e a frase da abertura */
 /* cada jogada tem cor e desenho proprios: h cabecalho, b fundo, s relevo, i icone */
@@ -275,26 +301,47 @@ const THEMES = {
   texto: { h: '#0b6b45', b: '#fbf4e1', s: '#d6c99f', i: 'M27 18c-4-4-9-4-14-3v23c5-1 10-1 14 3c4-4 9-4 14-3V15c-5-1-10-1-14 3zM27 18v23' },
   ouro: { h: '#ffc933', b: '#fbf4e1', s: '#d6c99f' }
 };
-const AMOSTRA = false;
 const EXAMS = [
-  { name: 'Professor', g: ['sedf'], plan: ['conserte', 'certa', 'duelo', 'ache', 'conserte', 'duelo'], ex: ['A educação básica obrigatória vai dos', '6 aos 14 anos', '4 aos 17 anos', ''] }
+  { name: 'SEDF', g: ['sedf'], ex: ['A educação básica obrigatória vai dos', '6 aos 14 anos', '4 aos 17 anos', ''] }
 ];
 const KEY = 'naocaio_site_1';
 const shuffle = (l) => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const JOBS = ['Chefe da banca', 'Revisora', 'Elaboradora', 'Fiscal de sala', 'Estagiária'], WINS = [1, 3, 6, 10, 15];
-const SITE = 'https://pedroloopz.github.io/naocaio/';
+const JOBS = ['Chefe da banca', 'Revisora', 'Elaboradora', 'Fiscal de sala', 'Estagiária'], WINS = [1, 3, 6, 10, 15], CAPS = [0, 1, 3, 6, 10, 15];
+const FULL = false, SITE = 'https://pedroloopz.github.io/naocaio/', VERSAO = '0.3', PARES = [["s0053", "s0054"], ["s0035", "s0036"], ["s0045", "s0046"], ["s0100", "s0101"], ["s0165", "s0166"], ["s0167", "s0168"], ["s0306", "s0307"], ["s0304", "s0305"], ["s0357", "s0453"], ["s0406", "s0407"], ["s0386", "s0387"], ["s0487", "s0488"]], PUB = ["s0001", "s0016", "s0019", "s0035", "s0051", "s0053", "s0055", "s0032", "s0046", "s0022", "s0062", "s0065", "s0088", "s0090", "s0063", "s0100", "s0111", "s0107", "s0129", "s0123"];
 const right = (f) => f.p.map((x, i) => (i === f.t ? f.f : x)).join(' ');
 
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.mem = { h: {}, back: [], best: 0, day: '', exam: 0, sound: true };
-    this.fell = []; this.blank = 0; this.kind = '';
-    try { const m = JSON.parse(localStorage.getItem(KEY)); if (m && m.h) { Object.assign(this.mem, m); this.mem.back = (m.back || []).map((c) => FS.findIndex((f) => f.c === c)).filter((i) => i >= 0); const old = this.mem.h['Troca de prazo']; if (old) { this.mem.h['Troca de número'] = old; delete this.mem.h['Troca de prazo']; } if (!EXAMS[this.mem.exam]) this.mem.exam = 0; } } catch (e) {}
-    this.state = { phase: 'intro', exam: this.mem.exam, sound: this.mem.sound, i: 0, total: 7, q: null, ans: null, score: 0, shown: 0, combo: 0, hits: 0, left: 15, max: 15, gain: 0, marks: [], bought: false, record: false, shared: '', told: false, note: '', taunt: '', eveDone: false, beg: 0 };
+    this.fell = []; this.blank = 0; this.kind = ''; this.due = []; this.seen = []; this.fresh = [];
+    this.mem = this.zero();
+    let raw = null;
+    try { raw = localStorage.getItem(KEY); const m = JSON.parse(raw); if (m) this.load(m); }
+    catch (e) { this.mem = this.zero(); try { if (raw) localStorage.setItem(KEY + '_antigo', raw); } catch (x) {} }
+    const d = /^#d=(s\d+)-([ec])$/.exec(typeof location !== 'undefined' ? location.hash : ''), id = d && PUB.includes(d[1]) ? FS.findIndex((f) => f.c === d[1]) : -1;
+    if (id >= 0) this.ch = { id, mode: d[2] === 'c' ? 'certa' : 'ache' };
+    this.state = { phase: 'intro', exam: this.mem.exam, sound: this.mem.sound, i: 0, total: 7, q: null, ans: null, score: 0, shown: 0, combo: 0, hits: 0, left: 15, max: 15, gain: 0, marks: [], record: false, shared: '', told: '', note: '', taunt: '', eveDone: false, beg: 0, sure: false, warn: false };
+  }
+  zero() { return { h: {}, best: 0, deep: 0, day: '', exam: 0, sound: true, fila: {}, vi: {}, tp: {}, dead: {}, win: 0, lose: 0, seg: 0, jog: 0 }; }
+  /* le o progresso guardado, inclusive o das versoes antigas, sem confiar no formato */
+  load(m) {
+    if (typeof m !== 'object' || Array.isArray(m)) throw new Error('formato');
+    const ob = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {}), z = this.mem, dia = (d) => /^\d{4}-\d\d-\d\d$/.test(d);
+    for (const k of ['best', 'deep', 'win', 'lose', 'seg', 'jog']) z[k] = Number.isInteger(m[k]) && m[k] > 0 ? m[k] : 0;
+    for (const k of ['quiet', 'calm', 'big']) z[k] = !!m[k];
+    z.sound = m.sound !== false; z.ver = typeof m.ver === 'string' ? m.ver.slice(0, 9) : ''; z.cap = Number.isInteger(m.cap) ? m.cap : 0; z.exam = EXAMS[m.exam] ? Number(m.exam) : 0;
+    z.day = dia(m.day) ? m.day : ''; z.examDay = dia(m.examDay) ? m.examDay : ''; z.eveDay = dia(m.eveDay) ? m.eveDay : '';
+    if (z.day && m.dia && typeof m.dia.c === 'string') z.dia = { ok: !!m.dia.ok, c: m.dia.c, late: !!m.dia.late };
+    for (const [k, v] of Object.entries(ob(m.h))) if (Array.isArray(v)) { const n = k === 'Troca de prazo' ? 'Troca de número' : k; z.h[n] = v.map((x) => (x ? 1 : 0)).concat(z.h[n] || []).slice(-12); }
+    for (const k of Object.keys(ob(m.dead))) z.dead[k === 'Troca de prazo' ? 'Troca de número' : k] = 1;
+    for (const [c, f] of Object.entries(ob(m.fila))) if (f && [0, 1, 2].includes(f.s) && dia(f.d)) z.fila[c] = { s: f.s, d: f.d };
+    for (const [c, d] of Object.entries(ob(m.vi))) if (dia(d)) z.vi[c] = d;
+    for (const [k, l] of Object.entries(ob(m.tp))) if (Array.isArray(l)) z.tp[k] = l.filter((x) => x && typeof x.c === 'string' && dia(x.d));
+    if (Array.isArray(m.back)) m.back.forEach((c) => { if (typeof c === 'string' && !z.fila[c]) z.fila[c] = { s: 0, d: this.today() }; });
+    if (!z.jog && z.win + z.lose > 0) z.jog = 1;
   }
   componentWillUnmount() { clearInterval(this.iv); clearInterval(this.up); }
-  save() { try { localStorage.setItem(KEY, JSON.stringify({ ...this.mem, back: this.mem.back.map((i) => FS[i].c) })); } catch (e) {} }
+  save() { try { localStorage.setItem(KEY, JSON.stringify(this.mem)); } catch (e) {} }
 
   ctx() {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -389,151 +436,220 @@ class Component extends DCLogic {
     }, 55);
   }
 
-  /* escolhe a proxima: primeiro as que derrubaram a pessoa, depois o nivel do momento */
-  pool(list) { const x = EXAMS[this.mem.exam], g = (list === TX && x.tx) || x.g; return list.map((_, i) => i).filter((i) => g.includes(list[i].g)); }
-  draw(mode) {
-    if (this.queue && this.queue.length) { const id = this.queue.shift(); this.seen.push(id); return this.build(mode, id); }
-    if (mode === 'banca') {
-      const free = this.pool(BS).filter((i) => i !== this.mem.lastB), id = shuffle(free)[0], b = BS[id];
-      this.mem.lastB = id;
-      return { mode, id: 'b' + id, v: b.v, k: b.k, w: b.w, s: b.s, ops: shuffle(b.o.map((text, i) => ({ text, ok: i === 0 }))) };
-    }
-    if (mode === 'passo' || mode === 'texto') {
-      const L = mode === 'passo' ? PS : TX, seen = (this.mem.rec = this.mem.rec || {})[mode] || [], all = this.pool(L), rest = all.filter((i) => !seen.includes(i));
-      const id = shuffle(rest.length ? rest : all)[0], f = L[id];
-      this.mem.rec[mode] = seen.concat(id).slice(1 - all.length);
-      if (mode === 'texto' && Math.random() < 0.2) return { mode, id: 't' + id, k: 'Desconfiança à toa', w: 'A frase repete o que o texto diz.', c: f.c, p: f.p.map((x, i) => (i === f.t ? f.f : x)), t: -1 };
-      return { mode, id: mode + id, k: f.k, w: f.w, c: f.c, p: f.p, t: f.t, f: f.f };
-    }
-    const free = this.pool(FS).filter((i) => !this.seen.includes(i));
-    const back = free.filter((i) => this.mem.back.includes(i)), lvl = free.filter((i) => FS[i].d === this.lv);
-    const id = mode === 'certa' ? shuffle(lvl.length ? lvl : free)[0] : shuffle(back.length ? back : lvl.length ? lvl : free)[0];
-    this.seen.push(id);
-    return this.build(mode, id);
+  pool(list) { const g = EXAMS[this.mem.exam].g; return list.map((_, i) => i).filter((i) => g.includes(list[i].g)); }
+  /* frases que se entregam nunca caem na mesma partida */
+  twin(i) { const c = FS[i].c; return PARES.some((p) => p.includes(c) && this.seen.some((x) => x !== i && p.includes(FS[x].c))); }
+  /* as que pegaram a pessoa e venceram hoje, da mais antiga para a mais nova */
+  late() { const t = this.today(), f = this.mem.fila; return this.pool(FS).filter((i) => f[FS[i].c] && f[FS[i].c].d <= t).sort((a, b) => (f[FS[a].c].d < f[FS[b].c].d ? -1 : f[FS[a].c].d > f[FS[b].c].d ? 1 : 0)); }
+  pick() {
+    const t = this.today(), f = this.mem.fila, vi = this.mem.vi;
+    let free = this.pool(FS).filter((i) => !this.seen.includes(i) && !this.twin(i));
+    if (!free.length) free = this.pool(FS).filter((i) => !this.seen.includes(i));
+    if (this.eve || this.easy) { const e = free.filter((i) => FS[i].d === 1); if (e.length) free = e; }
+    if (this.eve) { const sabe = free.filter((i) => vi[FS[i].c] && !f[FS[i].c]), calma = free.filter((i) => !f[FS[i].c]); return shuffle(sabe.length ? sabe : calma.length ? calma : free)[0]; }
+    const solta = free.filter((i) => !f[FS[i].c]); if (solta.length) free = solta;
+    const nova = free.filter((i) => !vi[FS[i].c]), lvl = nova.filter((i) => FS[i].d === this.lv);
+    if (nova.length) return shuffle(lvl.length ? lvl : nova)[0];
+    return shuffle(free).sort((a, b) => (vi[FS[a].c] < vi[FS[b].c] ? -1 : vi[FS[a].c] > vi[FS[b].c] ? 1 : 0))[0];
+  }
+  draw(mode, i) {
+    let id;
+    if (this.queue && this.queue.length) id = this.queue.shift();
+    else if (this.due.length && this.slots.includes(i)) { id = this.due.shift(); if (this.twin(id)) id = this.pick(); }
+    else id = this.pick();
+    this.seen.push(id); return this.build(mode, id);
   }
   /* cada vitoria aproxima a Banquinha da demissao; depois ela volta e recomeca */
   job(win) { const w = (win || 0) % 15; return { n: WINS.filter((x) => x <= w).length, w, out: Math.floor((win || 0) / 15) }; }
   build(mode, id) {
-    const f = FS[id], base = { id, v: f.v, k: f.k, w: f.w };
-    if (mode === 'certa') return { ...base, mode: 'ache', k: 'Desconfiança à toa', w: 'A frase estava certa. ' + f.w, p: f.p.map((x, i) => (i === f.t ? f.f : x)), t: -1, real: true };
+    const f = FS[id], base = { id, v: f.v, k: f.k, w: f.w, m: f.m, e: f.e, x: f.x };
+    if (mode === 'certa') return { ...base, mode: 'ache', k: 'Desconfiança à toa', w: 'Sem troca. ' + f.w, p: f.p.map((x, i) => (i === f.t ? f.f : x)), t: -1, real: true };
     if (mode === 'ache') return { ...base, mode, p: f.p, t: f.t, f: f.f };
     if (mode === 'conserte') return { ...base, mode, s: [f.p.slice(0, f.t).join(' '), f.f, f.p.slice(f.t + 1).join(' ')], ops: shuffle([{ text: f.f, ok: true }, { text: f.p[f.t], ok: false }, { text: f.a, ok: false }]) };
     return { ...base, mode, ops: shuffle([{ text: right(f), ok: true }, { text: f.p.join(' '), ok: false }]) };
   }
   begin(total, first, eve, o) {
-    o = o || {}; this.fell = []; this.blank = 0; this.down = false; this.queue = (o.ids || []).slice(); this.kind = o.sudden ? 'sudden' : o.ids ? 'back' : total === 7 ? 'round' : '';
-    clearInterval(this.up);
-    this.eve = eve === true; this.fresh = [];
-    this.lv = 1; this.run = 0; this.seen = []; this.now = {};
-    this.plan = this.eve ? ['ache', 'duelo', 'conserte'] : total === 1 ? ['ache'] : ['ache'].concat(shuffle(AMOSTRA ? ['conserte', 'certa', 'duelo', 'banca', 'ache', 'duelo'] : EXAMS[this.mem.exam].plan || PLAN.slice(1)));
-    if (this.kind === 'back') this.plan = shuffle(o.ids.map((_, i) => (i % 2 ? 'duelo' : 'conserte')));
-    if (this.kind === 'sudden') this.plan = Array.from({ length: total }, (_, i) => (i ? ['ache', 'conserte', 'duelo', 'certa'][Math.floor(Math.random() * 4)] : 'ache'));
-    if (AMOSTRA) { this.mem.sample = this.today(); this.save(); }
+    o = o || {}; clearInterval(this.up);
+    this.fell = []; this.blank = 0; this.down = false; this.fresh = []; this.run = 0; this.seen = []; this.due = []; this.slots = [];
+    this.eve = eve === true; this.queue = (o.ids || []).slice();
+    this.kind = this.eve ? '' : o.sudden ? 'sudden' : o.ids ? 'back' : o.day ? 'day' : o.ch ? 'ch' : 'round';
+    this.nova = !this.mem.jog; this.easy = this.kind === 'round' && this.mem.seg >= 2;
+    this.lv = this.kind === 'round' && !this.easy && this.job(this.mem.win).n >= 2 ? 2 : 1;
+    if (this.eve) this.plan = ['ache', 'duelo', 'conserte'];
+    else if (this.kind === 'day' || this.kind === 'ch') this.plan = [o.ch || 'ache'];
+    else if (this.kind === 'back') this.plan = shuffle(o.ids.map((_, i) => (i % 2 ? 'duelo' : 'conserte')));
+    else if (this.kind === 'sudden') this.plan = Array.from({ length: total }, () => ['ache', 'conserte', 'duelo', 'certa'][Math.floor(Math.random() * 4)]);
+    else {
+      const c = this.easy ? 1 : 1 + Math.floor(Math.random() * 2), z = Math.floor(Math.random() * 2);
+      this.plan = shuffle(['ache', 'ache'].concat(Array(c).fill('certa'), Array.from({ length: 5 - c }, (_, i) => ((i + z) % 2 ? 'duelo' : 'conserte'))));
+      if (this.nova) { this.plan.splice(this.plan.indexOf('ache'), 1); this.plan.unshift('ache'); }
+      this.due = this.late().slice(0, this.easy ? 1 : 3); if (this.easy) this.due = this.due.filter((i) => FS[i].d === 1);
+      this.slots = shuffle([0, 1, 2, 3, 4, 5, 6]).slice(0, this.due.length);
+    }
     this.gold = this.kind === 'round' && Math.random() < 0.5 ? 3 + Math.floor(Math.random() * 4) : -1;
-    const q = first === undefined ? this.draw(this.plan[0]) : this.build('ache', first);
+    if (first !== undefined) this.seen.push(first);
+    const q = first === undefined ? this.draw(this.plan[0], 0) : this.build(this.plan[0], first);
     this.sfx('pagina');
-    this.setState({ phase: 'play', i: 0, total, q, ans: null, score: 0, shown: 0, combo: 0, hits: 0, gain: 0, marks: [], bought: false, record: false, shared: '' });
-    this.clock(q);
+    this.setState({ phase: 'play', i: 0, total, q, ans: null, score: 0, shown: 0, combo: 0, hits: 0, gain: 0, marks: [], record: false, shared: '', told: '', warn: false });
+    this.clock();
   }
-  clock(q) {
+  /* o tempo e fixo por jogada; para com o app escondido e segue de onde parou */
+  clock(from) {
     clearInterval(this.iv);
-    if (this.mem.calm || this.eve) { this.setState({ left: 0, max: 1, told: false }); return; }
-    const base = { duelo: 20, banca: 20, passo: 40, texto: 25 }[q.mode] || 15, max = Math.max(10, base - (this.lv === 2 && this.run >= 3 ? 3 : 0) - (this.kind === 'round' ? this.job(this.mem.win).n : 0));
-    let left = max;
-    this.setState({ left, max, told: false });
+    const s = this.state, q = s.q;
+    if (this.mem.calm || this.eve || (this.nova && s.i === 0)) { this.setState({ left: 0, max: 1 }); return; }
+    const max = q.mode === 'duelo' ? 20 : 15; let left = from || max;
+    this.setState({ left, max });
     this.iv = setInterval(() => {
       left--; this.setState({ left });
       if (left <= 0) this.answer(-2);
       else if (left <= 4) this.sfx('tique', left);
     }, 1000);
   }
+  pausa() { clearInterval(this.iv); this.off = true; if (this.ac) this.ac.suspend(); }
+  volta() { if (!this.off) return; this.off = false; const s = this.state; if (s.phase === 'play' && s.ans === null && s.left > 0) this.clock(s.left); }
   answer(a) {
     const s = this.state, q = s.q;
-    if (s.ans !== null || !q) return;
+    if (s.ans !== null || !q || s.phase !== 'play') return;
     clearInterval(this.iv);
     const ok = q.p ? a === q.t : a >= 0 && q.ops[a].ok, combo = ok ? s.combo + 1 : 0, gold = s.i === this.gold;
-    const taunt = this.say(q, ok, combo, a);
+    const taunt = this.say(q, ok, combo, a), t = this.today(), c = FS[q.id].c;
+    const fala = typeof document !== 'undefined' && document.getElementById('fala'); if (fala) fala.textContent = ok ? 'Certo.' : 'Errado. O certo é: ' + (q.t === -1 || q.mode === 'duelo' ? right(FS[q.id]) : FS[q.id].f);
+    this.mem.jog = 1;
+    if (this.eve) { this.mem.vi[c] = t; this.save(); this.sfx(ok ? 'certo' : 'pagina', 1); this.setState({ ans: a, ok, gain: 0, combo: 0, hits: s.hits + (ok ? 1 : 0), marks: s.marks.concat(ok), taunt }); return; }
     this.run = ok ? Math.max(1, this.run + 1) : Math.min(-1, this.run - 1);
-    if (this.run >= 3) this.lv = 2;
-    if (this.run <= -2) this.lv = 1;
-    const gain = ok ? (10 * Math.min(combo, 5) + s.left) * (gold ? 2 : 1) : a === -2 ? 0 : -10;
-    const score = Math.max(0, s.score + gain);
-    if (this.eve) { this.sfx(ok ? 'certo' : 'pagina', 1); this.setState({ ans: a, ok, gain: 0, combo: 0, hits: s.hits + (ok ? 1 : 0), marks: s.marks.concat(ok), taunt }); return; }
+    if (!this.easy) { if (this.run >= 3) this.lv = 2; if (this.run <= -2) this.lv = 1; }
+    const gain = ok ? (10 * Math.min(combo, 5) + s.left) * (gold ? 2 : 1) : a === -2 ? 0 : -Math.min(10, s.score), score = s.score + gain;
+    const semToque = a === -2 && q.t === -1;
     if (a === -2) this.blank++;
-    if (!ok && typeof q.id === 'number') this.fell.push({ id: q.id, real: !!q.real });
-    this.bury(q.k, ok);
-    this.mem.h[q.k] = (this.mem.h[q.k] || []).concat(ok ? 0 : 1).slice(-12);
-    if (typeof q.id === 'number' && !q.real) this.mem.back = this.mem.back.filter((x) => x !== q.id).concat(ok ? [] : [q.id]);
+    if (!ok) this.fell.push({ id: q.id, real: !!q.real, late: a === -2 });
+    if (this.kind === 'round' || this.kind === 'sudden') { if (!semToque) this.bury(q.k, ok, c, t); }
+    if (this.kind !== 'back' && this.kind !== 'ch') { if (!semToque) this.mem.h[q.k] = (this.mem.h[q.k] || []).concat(ok ? 0 : 1).slice(-12); this.agenda(c, ok, t); }
+    this.mem.vi[c] = t;
+    if (this.kind === 'day') { this.mem.day = t; this.mem.dia = { ok, c, late: a === -2 }; }
     this.save();
     this.sfx(ok ? 'certo' : 'errado', combo);
     this.count(s.score, score);
     this.setState({ ans: a, ok, gain, combo, score, hits: s.hits + (ok ? 1 : 0), marks: s.marks.concat(ok), taunt });
   }
+  /* errou: volta amanha; acertou no dia marcado: 7 dias, 21 dias e sai */
+  agenda(c, ok, t) {
+    const F = this.mem.fila, f = F[c];
+    if (!ok) F[c] = { s: 0, d: this.today(1) };
+    else if (f && f.d <= t) { if (f.s >= 2) delete F[c]; else F[c] = { s: f.s + 1, d: this.today([7, 21][f.s]) }; }
+  }
   /* a Banca provoca a jogada, nunca a pessoa */
   say(q, ok, combo, a) {
     const pick = (l) => { const r = l.filter((x) => x !== this.last); this.last = r[Math.floor(Math.random() * r.length)]; return this.last; };
     if (this.eve) return ok ? 'Você sabe isso.' : 'Sem problema. Siga.';
-    if (this.mem.quiet) return ok ? 'Boa.' : 'Essa volta depois.';
+    if (this.mem.quiet) return ok ? 'Boa.' : this.kind === 'back' ? 'Fica para a próxima.' : 'Essa volta amanhã.';
     const falls = (this.mem.h[q.k] || []).slice(-6).reduce((x, y) => x + y, 0);
     if (!ok) {
+      if (a === -2 && q.t === -1) return 'Estava certa. Eu só esperei.';
       if (a === -2) return pick(['O relógio trabalha para mim.', 'Quer um café enquanto pensa?', 'Dormiu?']);
       if (q.t === -1) return pick(['Estava certa. Eu só assisti.', 'Desconfiou até da verdade.', 'Nem fiz nada dessa vez.']);
       if (this.mem.dead && this.mem.dead[q.k]) return 'Achou que tinha me enterrado?';
       if (falls >= 3) return 'Você sempre cai em ' + q.k.toLowerCase() + '.';
       return pick((JAB[q.k] || []).concat('Escrevi essa pensando em você.', 'Mais uma para a coleção.', 'Leu rápido, né?', 'Uma palavrinha. Só uma.'));
     }
-    if (this.mem.back.includes(q.id)) return pick(['Dessa vez, não? Que pena.', 'Você lembrou. Não gostei.']);
+    if (this.kind === 'back' || this.mem.fila[FS[q.id].c]) return pick(['Dessa vez, não? Que pena.', 'Você lembrou. Não gostei.']);
     if (combo >= 4) return pick(['Quem te contou?', 'Chega. Vou caprichar mais.', 'Vou falar com meu supervisor.', 'Está me deixando sem emprego.']);
     if (q.d === 2 && Math.random() < 0.3) return pick(['O Caio caiu nessa.', 'Vou voltar para o Caio.', 'Com o Caio era mais fácil.']);
     return pick(['Sorte.', 'Tá, essa era fácil.', 'Na próxima eu te pego.', 'Hum. Estudou, foi?', 'Não se acostume.', 'Vou anular essa.', 'Cabe recurso. Meu.', 'Demorei horas nessa. Obrigada.']);
   }
-  /* tres acertos seguidos num tipo enterram a pegadinha; um erro a traz de volta */
-  bury(k, ok) {
-    const st = this.mem.st = this.mem.st || {}, dead = this.mem.dead = this.mem.dead || {};
-    st[k] = ok ? (st[k] || 0) + 1 : 0;
-    if (!ok) delete dead[k];
-    else if (st[k] >= 3 && !dead[k]) { dead[k] = 1; this.sfx('enterra'); this.fresh = (this.fresh || []).concat(k); }
+  /* enterra um tipo: 3 acertos seguidos, em 3 frases diferentes e 2 dias; um erro traz de volta */
+  bury(k, ok, c, t) {
+    const T = this.mem.tp, dead = this.mem.dead;
+    if (!ok) { T[k] = []; delete dead[k]; return; }
+    T[k] = (T[k] || []).filter((x) => x.c !== c).concat({ c, d: t }).slice(-30);
+    if (!dead[k] && T[k].length >= 3 && new Set(T[k].map((x) => x.d)).size >= 2) { dead[k] = 1; this.sfx('enterra'); this.fresh.push(k); }
   }
   next() {
     const s = this.state;
     clearInterval(this.up);
     if (s.i === s.total - 1 && this.eve) { this.mem.eveDay = this.today(); this.save(); this.sfx('noite'); this.setState({ phase: 'eve', eveDone: true }); return; }
     if (s.i === s.total - 1 || (this.kind === 'sudden' && !s.ok)) {
-      if (this.kind === 'round') { const w = s.hits * 2 > s.total ? 'win' : 'lose', was = this.job(this.mem.win); this.mem[w] = (this.mem[w] || 0) + 1; const now = this.job(this.mem.win); this.down = now.n !== was.n || now.out !== was.out; }
+      if (this.kind === 'round') { const w = s.hits * 2 > s.total ? 'win' : 'lose', was = this.job(this.mem.win); this.mem[w]++; this.mem.seg = w === 'win' ? 0 : this.mem.seg + 1; const now = this.job(this.mem.win); this.down = now.n !== was.n || now.out !== was.out; }
       const record = this.kind === 'sudden' ? s.hits > (this.mem.deep || 0) : this.kind === 'round' && s.score > this.mem.best;
       if (record) this.mem[this.kind === 'sudden' ? 'deep' : 'best'] = this.kind === 'sudden' ? s.hits : s.score;
-      if (s.total === 1) this.mem.day = this.today();
       this.save();
       this.sfx(this.won(s) ? 'final' : 'fim'); if (this.down) this.sfx('enterra');
       this.setState({ phase: 'end', shown: s.score, record });
       return;
     }
-    const i = s.i + 1, q = this.draw(this.plan[i]);
+    const i = s.i + 1, q = this.draw(this.plan[i], i);
     this.sfx(i === this.gold ? 'ouro' : q.mode);
-    this.setState({ i, q, ans: null, shown: s.score });
-    this.clock(q);
+    this.setState({ i, q, ans: null, shown: s.score, told: '', warn: false });
+    this.clock();
   }
   won(s) { return this.kind === 'sudden' ? s.record || s.hits > 4 : s.hits * 2 > s.total; }
-  /* placar em quadradinhos, sem revelar as respostas */
+  /* desafio: a frase que pegou a pessoa, se o site a tiver; senao, o placar sem respostas */
   async share() {
-    const s = this.state, w = this.kind === 'sudden' ? 'Escapei de ' + s.hits + (s.hits === 1 ? ' pegadinha' : ' pegadinhas') + ' na morte súbita' : 'Eu ' + s.hits + ' × ' + (s.marks.length - s.hits) + ' Banquinha';
-    const text = 'Não Caio, concurso da SEDF\n' + w + '\n' + s.marks.slice(-14).map((m) => (m ? '🟨' : '🟥')).join('') + '\nDuvido você não cair: ' + SITE;
+    const s = this.state, x = (this.fell || []).find((v) => PUB.includes(FS[v.id].c));
+    let text;
+    if (x) { const f = FS[x.id]; text = 'Desafio do Não Caio. A Banquinha me pegou nesta. Certo ou errado?\n\n' + (f.x ? f.x + '\n' : '') + '"' + (x.real ? right(f) : f.p.join(' ')) + '"\n\nResponda sem cair: ' + SITE + '#d=' + f.c + '-' + (x.real ? 'c' : 'e'); }
+    else {
+      const w = this.kind === 'sudden' ? 'Escapei de ' + s.hits + (s.hits === 1 ? ' pegadinha' : ' pegadinhas') + ' na morte súbita' : 'Eu ' + s.hits + ' × ' + (s.marks.length - s.hits) + ' Banquinha';
+      text = 'Não Caio, concurso da ' + EXAMS[this.mem.exam].name.split(' ')[0] + '\n' + w + '\n' + s.marks.slice(-14).map((m) => (m ? '🟨' : '🟥')).join('') + '\nDuvido você não cair: ' + SITE;
+    }
     try {
       if (window.Cofre && Cofre.manda) return Cofre.manda(text);
       if (navigator.share) return await navigator.share({ text });
-      await navigator.clipboard.writeText(text); this.setState({ shared: 'Copiado. É só colar na conversa' });
-    } catch (e) { if (e.name !== 'AbortError') this.setState({ shared: 'Não deu para compartilhar aqui' }); }
+      await navigator.clipboard.writeText(text); this.setState({ shared: 'Copiado. É só colar' });
+    } catch (e) { if (e.name !== 'AbortError') this.setState({ shared: 'Não deu para enviar' }); }
+  }
+  /* os capitulos abrem junto com as quedas de cargo; total de vitorias nunca volta atras */
+  caps() { return CAPS.filter((n) => n <= this.mem.win).length; }
+  contos(s) {
+    const o = { hist: s.phase === 'hist', abaH: s.aba !== 'n', abaN: s.aba === 'n', temNova: this.mem.ver !== VERSAO || this.caps() > (this.mem.cap || 1), verHist: () => this.setState({ aba: 'h' }), verNovas: () => this.setState({ aba: 'n' }), openHist: () => this.abre() };
+    const st = (on) => (on ? 'background: #14213d; color: #ffffff' : 'background: #ffffff; color: #14213d');
+    o.abaHStyle = st(o.abaH); o.abaNStyle = st(o.abaN);
+    CAPS.forEach((n, i) => { const f = n - this.mem.win; o['cap' + i] = f <= 0; o['tranca' + i] = f > 0; o['falta' + i] = f === 1 ? 'Vença mais 1 rodada para abrir.' : 'Vença mais ' + f + ' rodadas para abrir.'; });
+    return o;
+  }
+  /* quem ja jogava e atualizou ve primeiro as novidades; capitulo novo tem preferencia */
+  abre() {
+    const cap = this.caps() > (this.mem.cap || 1), nova = this.mem.ver !== VERSAO && this.mem.jog;
+    this.mem.ver = VERSAO; this.mem.cap = this.caps(); this.save(); this.setState({ phase: 'hist', aba: !cap && nova ? 'n' : 'h' });
   }
   isEve() { const d = this.mem.examDay; if (!d) return false; const t = new Date(); t.setDate(t.getDate() + 1); const z = (n) => String(n).padStart(2, '0'); return d === t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate()); }
-  today() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-  evolution() {
-    const c = Object.entries(this.mem.h).filter(([, v]) => v.length >= 6).map(([k, v]) => {
-      const m = Math.floor(v.length / 2), a = v.slice(0, m), b = v.slice(m), n = (x) => x.reduce((p, y) => p + y, 0);
-      return { k, a: n(a), an: a.length, b: n(b), bn: b.length, gain: n(a) / a.length - n(b) / b.length };
-    }).sort((x, y) => y.gain - x.gain)[0];
-    if (!c) return 'Jogue mais uma rodada para ver sua evolução.';
-    if (c.gain > 0) return 'Em ' + c.k.toLowerCase() + ', você caía em ' + c.a + ' de ' + c.an + '. Agora, em ' + c.b + ' de ' + c.bn + '.';
-    return 'As que te derrubaram voltam na próxima rodada, em outra jogada.';
+  today(n) { const d = new Date(), z = (x) => String(x).padStart(2, '0'); d.setDate(d.getDate() + (n || 0)); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
+  /* a mesma pegadinha do dia para todo mundo; so repete quando a lista acaba */
+  daily() {
+    if (this.mem.day === this.today() && this.mem.dia) {
+      const m = this.mem.dia, id = FS.findIndex((f) => f.c === m.c);
+      if (id >= 0) { this.kind = 'day'; this.eve = false; this.fell = m.ok ? [] : [{ id, real: false, late: m.late }]; this.blank = 0; this.fresh = []; this.down = false; this.setState({ phase: 'end', total: 1, i: 0, hits: m.ok ? 1 : 0, marks: [m.ok], score: 0, shown: 0, record: false, shared: '' }); return; }
+    }
+    const l = this.pool(FS).sort((a, b) => (FS[a].c < FS[b].c ? -1 : 1)); let r = 20261223;
+    const rnd = () => { r = (r * 1664525 + 1013904223) % 4294967296; return r / 4294967296; };
+    for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+    const d = new Date(), n = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 11, 23)) / 864e5);
+    this.begin(1, l[((n % l.length) + l.length) % l.length], false, { day: true });
+  }
+  /* a linha da abertura: dias para a prova e quantas a Banquinha guardou */
+  hoje() {
+    const e = this.mem.examDay, n = this.late().length, g = n ? 'A Banquinha guardou ' + n + ' das suas para hoje.' : '';
+    if (!e) return g;
+    const p = e.split('-'), d = new Date(), f = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+    if (f < 0) return g; if (f === 0) return 'É hoje. Não caia.';
+    const t = f === 1 ? 'Falta 1 dia' : 'Faltam ' + f + ' dias'; return g ? t + '. ' + g : t + ' para a sua prova.';
+  }
+  /* botao voltar do celular: devolve true se o app cuidou */
+  voltar() {
+    const s = this.state; if (s.phase === 'intro') return false;
+    if (s.phase === 'play' && !s.warn) { this.setState({ warn: true }); clearTimeout(this.wt); this.wt = setTimeout(() => this.setState({ warn: false }), 3000); return true; }
+    if (s.phase === 'priv') { this.setState({ phase: 'set' }); return true; }
+    this.sai(); return true;
+  }
+  sai() { clearInterval(this.iv); clearInterval(this.up); clearTimeout(this.wt); this.setState({ phase: 'intro', note: '', sure: false, warn: false }); }
+  /* leva a frase ao dono por e-mail; a pessoa ve tudo e decide se envia */
+  async tell() {
+    const q = this.state.q, f = FS[q.id], as = 'Não Caio: erro na frase ' + f.c, para = 'pedroloopz@gmail.com';
+    const tx = 'Frase: ' + f.p.join(' ') + '\nResposta do app: ' + right(f) + '\n' + f.w + (f.x ? '\nCaso: ' + f.x : '') + '\nMatéria: ' + (f.e ? f.e + ', ' : '') + f.m + '\nVersão: ' + VERSAO + '\n\nO que está errado: ';
+    let ok = true;
+    if (window.Cofre && Cofre.email) ok = Cofre.email(para, as, tx);
+    else location.href = 'mailto:' + para + '?subject=' + encodeURIComponent(as) + '&body=' + encodeURIComponent(tx);
+    this.setState({ told: ok ? 'Obrigado por avisar' : 'Texto copiado. Mande para ' + para });
   }
   renderVals() {
     const s = this.state, q = s.q, play = s.phase === 'play' && !!q, done = play && s.ans !== null, gold = play && s.i === this.gold, end = s.phase === 'end';
@@ -542,46 +658,46 @@ class Component extends DCLogic {
     const mark = (isRight, chosen) => (!done ? lift : isRight ? 'background: #ffe11a; color: #14213d' : chosen ? 'background: #ffa994; color: #14213d' : 'background: transparent; color: #4b5164');
     const fr = play && q.s;
     const sw = (on) => (on ? 'background: #1746c7; justify-content: flex-end' : 'background: #a39c86; justify-content: flex-start');
-    const worst = Object.entries(this.mem.h).map(([k, v]) => ({ k, n: v.reduce((a, b) => a + b, 0), t: v.length })).sort((a, b) => b.n - a.n || b.n / b.t - a.n / a.t)[0];
-    const won2 = [...new Set(this.fresh || [])].filter((x) => (this.mem.dead || {})[x]);
+    const worst = Object.entries(this.mem.h).filter(([x]) => !(this.fresh || []).includes(x) || !this.mem.dead[x]).map(([k, v]) => ({ k, n: v.reduce((a, b) => a + b, 0), t: v.length })).sort((a, b) => b.n - a.n || b.n / b.t - a.n / a.t)[0];
+    const pt = (n) => n + (n === 1 ? ' ponto' : ' pontos'), seg = this.mem.seg;
+    const won2 = [...new Set(this.fresh || [])].filter((x) => this.mem.dead[x]);
     const dz = this.kind === 'sudden' ? Math.max(0, s.marks.length - 10) : 0;
-    const won = this.won(s), k = this.kind, job = this.job(this.mem.win), fired = this.down && job.w === 0, fell = end ? this.fell || [] : [], left = WINS[job.n] - job.w, bad = s.marks.length - s.hits - (this.blank || 0), net = s.hits - bad;
+    const won = this.won(s), k = this.kind, job = this.job(this.mem.win), fired = this.down && job.w === 0, ch = k === 'ch', day = k === 'day' || ch, all = k === 'sudden' && end && s.hits === s.total, tie = k === 'back' && s.hits * 2 === s.total, fell = end ? this.fell || [] : [], left = WINS[job.n] - job.w, bad = s.marks.length - s.hits - (this.blank || 0), net = s.hits - bad;
     return {
       hasJob: end && k === 'round', jobStyle: this.down ? 'background: #ffe11a' : 'background: #ffffff',
       jobTop: fired ? 'Você conseguiu' : this.down ? 'Rebaixada. Novo cargo da Banquinha:' : 'Cargo da Banquinha', jobName: fired ? 'Banquinha demitida!' : JOBS[job.n],
       jobBar: JOBS.map((_, i) => ({ bg: fired || i < job.n ? '#b3260f' : '#d9cda9' })),
-      jobNext: fired ? 'Ela já entrou com recurso. Na próxima rodada, volta como chefe.' : (left > 1 ? 'Faltam ' + left + ' vitórias' : 'Falta 1 vitória') + (job.n === 4 ? ' para ela ser demitida.' : ' para ela cair para ' + JOBS[job.n + 1].toLowerCase() + '.') + (this.down ? ' Agora ela te dá 1 segundo a menos.' : ''),
+      jobNext: fired ? 'Ela já entrou com recurso. Na próxima rodada, volta como chefe.' + (FULL && this.caps() > (this.mem.cap || 1) ? ' Há capítulo novo na história.' : '') : (left > 1 ? 'Faltam ' + left + ' vitórias' : 'Falta 1 vitória') + (job.n === 4 ? ' para ela ser demitida.' : ' para ela cair para ' + JOBS[job.n + 1].toLowerCase() + '.') + (FULL && this.caps() > (this.mem.cap || 1) ? ' Há capítulo novo na história.' : this.down ? ' Ela não gostou nada.' : ''),
       hasNet: end && k === 'round', net: (net < 0 ? '−' : '') + Math.abs(net), netColor: net > 0 ? '#0b6b45' : '#b3260f',
       netText: s.hits + (s.hits === 1 ? ' certa' : ' certas') + ' menos ' + bad + (bad === 1 ? ' errada' : ' erradas') + (this.blank ? ', ' + this.blank + ' em branco' : '') + '. Cada erro anula um acerto.',
       hasFell: fell.length > 0, fellTitle: fell.length === 1 ? 'A que te pegou' : 'As ' + fell.length + ' que te pegaram',
-      fell: fell.map(({ id, real }) => { const f = FS[id]; return real ? { pre: '', bad: '', good: right(f), post: '', look: '', kind: 'Estava certa. Você desconfiou à toa.' } : { pre: f.p.slice(0, f.t).join(' '), bad: f.p[f.t], good: f.f, post: f.p.slice(f.t + 1).join(' '), look: 'background: #ffe11a; border-radius: 5px; padding: 1px 6px' + (f.f.length < 18 ? '; white-space: nowrap' : ''), kind: f.k }; }),
+      startLabel: this.ch ? 'Responder ao desafio' : 'Hoje eu não caio', fell: fell.map(({ id, real, late }) => { const f = FS[id]; return real ? { pre: '', bad: '', good: right(f), post: '', look: '', kind: late ? 'Estava certa. O tempo acabou.' : 'Estava certa. Você desconfiou à toa.' } : { pre: f.p.slice(0, f.t).join(' '), bad: f.p[f.t], good: f.f, post: f.p.slice(f.t + 1).join(' '), look: 'background: #ffe11a; border-radius: 5px; padding: 1px 6px' + (f.f.length < 18 ? '; white-space: nowrap' : ''), kind: f.m + '. ' + f.k }; }),
       weak: worst && worst.n ? worst.k + ': te pegou ' + worst.n + ' de ' + worst.t + (worst.t > 1 ? ' vezes.' : ' vez.') : 'Nenhum até agora.',
-      share: () => this.share(), shareLabel: s.shared || 'Desafiar alguém',
-      canNew: fell.length > 0 || k === 'sudden', mainLabel: fell.length > 1 ? 'Vingança: só as ' + fell.length + ' que me pegaram' : fell.length ? 'Vingança: a que me pegou' : 'Próxima rodada',
-      goMain: () => (fell.length ? this.begin(fell.length, undefined, false, { ids: fell.map((x) => x.id) }) : this.begin(7)),
+      share: () => this.share(), shareLabel: s.shared || (fell.some((v) => PUB.includes(FS[v.id].c)) ? 'Desafiar com a que me pegou' : 'Desafiar alguém'), out: () => this.sai(),
+      canNew: fell.length > 0 || k === 'sudden', hasRow: !day && !all, mainLabel: day || all ? 'Nova rodada' : fell.length > 1 ? 'Vingança: só as ' + fell.length + ' que me pegaram' : fell.length ? 'Vingança: a que me pegou' : 'Próxima rodada',
+      goMain: () => (fell.length && !day ? this.begin(fell.length, undefined, false, { ids: fell.map((x) => x.id) }) : this.begin(7)),
       sudden: () => this.begin(Math.min(60, this.pool(FS).length), undefined, false, { sudden: true }),
-      sellTitle: worst && worst.n ? ({ Exagero: 'O exagero', 'Erro de conta': 'O erro de conta', 'Norma-padrão': 'A norma-padrão', 'Desconfiança à toa': 'A desconfiança à toa' }[worst.k] || 'A ' + worst.k.toLowerCase()) + ' te pegou ' + worst.n + (worst.n > 1 ? ' vezes' : ' vez') : 'Chegue na prova sem cair',
-      sellSub: worst && worst.n ? 'Foram ' + worst.n + ' em ' + worst.t + ' tentativas. Treine isso até parar de cair.' : 'Você foi bem. O completo tem pegadinhas mais difíceis.',
-      intro: s.phase === 'intro', playing: play, finished: end, selling: s.phase === 'sell',
+      intro: s.phase === 'intro', playing: play, finished: end, selling: s.phase === 'sell', priv: s.phase === 'priv', ...this.contos(s), openPriv: () => this.setState({ phase: 'priv' }), backSet: () => this.setState({ phase: 'set' }),
+      today1: s.phase === 'intro' ? this.hoje() : '', askDay: s.phase === 'intro' && FULL && !this.hoje() && !this.mem.examDay && this.mem.win + this.mem.lose > 0, warn: play && s.warn,
+      law: play ? q.m : '', part: play ? q.e : '', hasPart: play && !!q.e, first: play && this.nova && s.i === 0 && !this.mem.calm && !this.eve,
       ex0: EXAMS[s.exam].ex[0], ex1: EXAMS[s.exam].ex[1], ex2: EXAMS[s.exam].ex[2], ex3: EXAMS[s.exam].ex[3],
       exams: EXAMS.map(({ name }, k) => ({ name, on: s.exam === k, bg: s.exam === k ? '#14213d' : '#ffffff', ink: s.exam === k ? '#ffffff' : '#14213d', line: '#14213d', pick: () => { this.mem.exam = k; this.save(); this.setState({ exam: k }); } })),
       examName: EXAMS[s.exam].name,
-      start: () => { if (!AMOSTRA && this.isEve()) this.setState({ phase: 'eve', eveDone: this.mem.eveDay === this.today(), beg: 0 }); else this.begin(7); }, daily: () => { const d = new Date(), l = this.pool(FS); this.begin(1, l[(d.getDate() * 7 + d.getMonth() * 3) % l.length]); },
+      start: () => { if (this.ch && s.phase === 'intro') { const c = this.ch; this.ch = null; this.begin(1, c.id, false, { ch: c.mode }); } else if (this.isEve()) this.setState({ phase: 'eve', eveDone: this.mem.eveDay === this.today(), beg: 0 }); else this.begin(7); }, daily: () => this.daily(),
       dailyLabel: this.mem.day === this.today() ? 'Pegadinha do dia: feita' : 'Pegadinha do dia',
-      headBg: th.h, areaBg: th.b, liftColor: th.s, big: (ache && q.p.join(' ').length + (q.f || '').length > (q.c ? 40 : 82) ? 25 : 29) + (this.mem.big ? 2 : 0) + 'px',
-      fraseSize: this.mem.big ? '27px' : '25px', opSize: this.mem.big ? '22px' : '19px', whySize: this.mem.big ? '19px' : '16px', hasClock: !this.mem.calm && !this.eve,
-      checked: play && q.v ? 'Conferida em 22/12/2026' : 'Em revisão', tellLabel: s.told ? 'Anotado, obrigado' : 'Achei um erro',
-      tell: () => { const r = this.mem.rep = this.mem.rep || []; const name = q.p ? q.p.join(' ') : q.s ? q.s.join(' ') : q.ops[0].text; if (!r.includes(name)) r.push(name); this.save(); this.setState({ told: true }); }, iconBg: th.h, iconInk: gold ? '#14213d' : '#ffffff', iconPath: play ? THEMES[q.mode].i : '',
+      headBg: th.h, areaBg: th.b, liftColor: th.s, big: (ache && q.x ? (q.p.join(' ').length > 75 ? 19 : 21) : ache && q.p.join(' ').length + (q.f || '').length > 72 ? 25 : 29) + (this.mem.big ? 2 : 0) + 'px',
+      fraseSize: (fr && (q.x || q.s.join(' ').length > 62) ? q.x ? 18 : 22 : 25) + (this.mem.big ? 2 : 0) + 'px', ...(play && q.x ? { topo: '14px', vao: '10px', icone: '36', modoF: '22px', dicaF: '14px', opVao: '8px', opAlt: '50px', opPad: '8px 16px' } : { topo: '24px', vao: '14px', icone: '54', modoF: '28px', dicaF: '16px', opVao: '12px', opAlt: '62px', opPad: '11px 18px' }), opSize: play && q.x ? (this.mem.big && q.x.length + (q.ops || []).reduce((n, o) => n + o.text.length, 0) < 170 ? '17.5px' : '16px') : this.mem.big ? '22px' : '19px', whySize: this.mem.big ? (play && (q.x || q.w.length > 110) ? '17px' : '18px') : '16px', hasClock: !this.mem.calm && !this.eve && !(this.nova && s.i === 0),
+      checked: play && q.v ? 'Revisada em 23/12/2026' : 'Em revisão', tellLabel: s.told || 'Achei um erro', tell: () => this.tell(), iconBg: th.h, iconInk: gold ? '#14213d' : '#ffffff', iconPath: play ? THEMES[q.mode].i : '',
       dots: Array.from({ length: k === 'sudden' ? 10 : s.total }, (_, n) => ({ bg: n + dz < s.marks.length ? (s.marks[n + dz] ? '#ffe11a' : '#ff9c85') : 'rgba(23, 21, 59, 0.45)' })), stamp: s.ok ? 'Escapou' : 'Pegou você', headInk: gold ? '#14213d' : '#ffffff',
       score: s.score, shown: s.shown,
-      comboText: s.shown + ' pts', board: this.eve ? 'Véspera' : k === 'sudden' ? 'Morte súbita: ' + s.hits : 'Você ' + s.marks.filter((m) => m).length + ' × ' + s.marks.filter((m) => !m).length + ' Banca',
-      fLaugh: s.phase === 'end' ? !won : s.ok === false, fSad: s.ok === true, fMad: s.phase === 'end' && won, fSleep: s.phase === 'eve' && s.eveDone, taunt: s.taunt,
+      comboText: s.shown + (s.shown === 1 ? ' pt' : ' pts'), board: this.eve ? 'Véspera' : k === 'sudden' ? 'Morte súbita: ' + s.hits : 'Você ' + s.marks.filter((m) => m).length + ' × ' + s.marks.filter((m) => !m).length + ' Banquinha',
+      fLaugh: s.phase === 'end' ? !won && !this.mem.quiet : !this.eve && s.ok === false, fSad: !this.eve && s.ok === true, fMad: s.phase === 'end' && won, fSleep: s.phase === 'eve' && s.eveDone, taunt: s.taunt,
       comboStyle: s.combo > 1 ? 'background: #ffe11a; color: #14213d' : 'background: #14213d; color: #ffffff',
       barW: Math.max(0, Math.round(s.left / s.max * 100)) + '%', barColor: s.left <= 4 ? '#ff9c85' : '#ffe11a',
       soundPath: s.sound ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11' : 'M16 9.5l5 5M21 9.5l-5 5', muteLabel: s.sound ? 'Desligar sons' : 'Ligar sons',
       mute: () => { this.mem.sound = !s.sound; this.save(); this.setState({ sound: !s.sound }); },
       modeName: nm[0], hint: done ? 'Tipo: ' + q.k.toLowerCase() : gold ? 'Vale o dobro. ' + nm[1] : nm[1],
-      isAche: ache, isPasso: passo, ctxText: play && q.c ? q.c : '', hasCtx: play && !!q.c, ctxLabel: passo ? 'A conta' : 'O texto', showNone: ache && !done, answered: done, hasFrase: !!fr, hasOps: play && !!q.ops,
+      isAche: ache, isPasso: passo, ctxSize: this.mem.big ? '17px' : '16px', ctxText: play && q.x ? q.x : '', hasCtx: play && !!q.x, showNone: ache && !done, answered: done, hasFrase: !!fr, hasOps: play && !!q.ops,
       chunks: ache ? q.p.map((text, k) => ({
         text, tap: () => this.answer(k), fix: done && k === q.t ? q.f : '',
         look: done && k === q.t ? 'background: transparent; color: #a3200b; text-decoration: line-through; text-decoration-thickness: 3px' : done && k === s.ans ? 'background: #ffa994; color: #14213d' : done ? 'background: transparent; color: #14213d' : lift
@@ -592,39 +708,39 @@ class Component extends DCLogic {
       gap: fr ? (q.mode === 'banca' ? q.s[1] : done ? q.s[1] : '?') : '',
       gapStyle: q && q.mode === 'banca' ? 'background: #efe6cc' : done ? 'background: #ffe11a' : 'background: #efe6cc; padding: 1px 26px',
       ops: play && q.ops ? q.ops.map((o, k) => ({ text: o.text, tap: () => this.answer(k), size: q.mode === 'duelo' ? 'min-height: 130px; font-size: ' + (this.mem.big ? '26px' : '23px') : '', look: mark(o.ok, k === s.ans), keep: !done || q.mode !== 'conserte' || o.ok || k === s.ans })).filter((o) => o.keep) : [],
-      verdict: this.eve ? (s.ok ? 'Isso!' : 'Quase') : s.ok ? '+' + s.gain + ' pontos' + (s.combo > 1 ? ', ' + s.combo + ' seguidas' : '') : s.ans === -2 ? 'O tempo acabou' : '-10 pontos',
+      verdict: this.eve ? (s.ok ? 'Isso!' : 'Quase') : s.ok ? '+' + pt(s.gain) + (s.combo > 1 ? ', ' + s.combo + ' seguidas' : '') : s.ans === -2 ? 'O tempo acabou' : s.gain < 0 ? '−' + pt(-s.gain) : 'Pegou você',
       verdictColor: s.ok ? '#1746c7' : '#b3260f', why: play ? q.w : '',
       nextLabel: s.i === s.total - 1 || (k === 'sudden' && s.ok === false) ? (this.eve ? 'Terminar' : 'Ver o placar') : 'Próxima',
       sayRight: () => this.answer(-1), next: () => this.next(),
-      endTop: k === 'sudden' ? 'Morte súbita' : k === 'back' ? (won ? 'Vingança feita' : 'Ela te pegou de novo') : won ? 'Você venceu a Banquinha' : 'A Banquinha venceu', endBoard: k === 'sudden' ? s.hits : s.hits + ' × ' + (s.marks.length - s.hits),
+      endTop: k === 'sudden' ? 'Morte súbita' : k === 'back' ? (won ? 'Vingança feita' : tie ? 'Metade vingada' : 'Ela te pegou de novo') : won ? 'Você venceu a Banquinha' : 'A Banquinha venceu', endBoard: k === 'sudden' ? s.hits : s.hits + ' × ' + (s.marks.length - s.hits),
       endBg: won ? '#ffe11a' : '#22335c', endInk: won ? '#14213d' : '#ffffff', endPen: won ? '#b3260f' : '#ff9c85',
-      endSay: this.mem.quiet ? 'Boa rodada.' : k === 'sudden' ? (s.record ? 'Aproveite. Não vai durar.' : s.hits < 3 ? 'Já? Nem deu tempo de sentar.' : 'Uma hora você cai. Todo mundo cai.') : s.hits === s.total ? 'Vou precisar de férias.' : s.hits * 2 > s.total ? 'Aproveite enquanto dura.' : s.hits < 2 ? 'Foi um prazer. Volte sempre.' : 'Quer revanche?',
-      endSub: k === 'sudden' ? (s.hits === 1 ? 'acerto seguido' : 'acertos seguidos') + (s.record ? ', seu novo recorde' : '. Seu recorde é ' + (this.mem.deep || 0)) : k === 'back' ? 'Você escapou de ' + s.hits + ' de ' + s.total + '.' : s.score + (s.record ? ' pontos, seu novo recorde' : ' pontos') + (k === 'round' ? '. No geral: você ' + (this.mem.win || 0) + ' × ' + (this.mem.lose || 0) + ' Banca' : '. Amanhã tem outra'),
-      traps: end ? Object.entries(this.mem.h).map(([name, v]) => { const n = v.reduce((a, b) => a + b, 0); return { name, n, r: n / v.length, text: n + ' de ' + v.length, w: Math.round(n / v.length * 100) + '%' }; }).sort((a, b) => b.r - a.r || b.n - a.n).slice(0, 4) : [],
-      evo: end ? (won2.length && !AMOSTRA ? 'Enterrada hoje: ' + won2.join(', ').toLowerCase() + '.' : /^Em /.test(this.evolution()) ? this.evolution() : '') : '',
-      full: !AMOSTRA,
-      offer: () => this.setState({ phase: 'sell', bought: false }), home: () => this.setState({ phase: 'intro', note: '' }),
-      setting: s.phase === 'set', openSet: () => this.setState({ phase: 'set', note: '' }), note: s.note,
+      endSay: ch ? (s.hits ? 'Quem te mandou caiu nessa.' : 'Peguei os dois. Que dia.') : day ? (s.hits ? 'Hoje você passou. Amanhã eu volto.' : 'Peguei a de hoje. Até amanhã.') : this.mem.quiet ? (won ? 'Boa rodada.' : 'Fim da rodada.') : all ? 'Acabaram as minhas. Vou escrever mais.' : tie ? 'Ainda tenho as outras.' : k === 'back' && won ? 'Aproveite enquanto dura.' : k === 'round' && !won && seg >= 2 ? ['Errar aqui não tira ponto lá.', 'Melhor cair comigo do que na prova.', 'Volte. Eu sinto sua falta.'][seg % 3] : k === 'sudden' ? (s.record ? 'Aproveite. Não vai durar.' : s.hits < 3 ? 'Já? Nem deu tempo de sentar.' : 'Uma hora você cai. Todo mundo cai.') : s.hits === s.total ? 'Vou precisar de férias.' : s.hits * 2 > s.total ? 'Aproveite enquanto dura.' : s.hits < 2 ? 'Foi um prazer. Volte sempre.' : 'Quer revanche?',
+      endSub: k === 'sudden' ? (s.hits === 1 ? 'acerto seguido' : 'acertos seguidos') + (s.record ? ', seu novo recorde' : '. Seu recorde é ' + (this.mem.deep || 0)) : k === 'back' ? 'Você escapou de ' + s.hits + ' de ' + s.total + '.' : ch ? 'Agora jogue a sua rodada.' : day ? 'Amanhã tem outra.' : pt(s.score) + (s.record ? ', seu novo recorde' : '') + ('. No geral: você ' + (this.mem.win || 0) + ' × ' + (this.mem.lose || 0) + ' Banquinha'),
+      evo: end ? [won2.length ? (won2.length > 1 ? 'Enterradas hoje: ' : 'Enterrada hoje: ') + won2.join(', ').toLowerCase() + '.' : '', fell.length && k !== 'back' && !ch ? 'As que te pegaram voltam amanhã, em outra jogada.' : ''].filter(Boolean).join(' ') : '',
+      full: FULL, offer: () => this.setState({ phase: 'sell' }), home: () => this.sai(),
+      setting: s.phase === 'set', openSet: () => this.setState({ phase: 'set', note: '', sure: false }), note: s.note,
       grave: s.phase === 'grave', openGrave: () => this.setState({ phase: 'grave' }),
-      graveText: (() => { const n = Object.keys(this.mem.dead || {}).length; return n ? n + (n > 1 ? ' enterradas. Um erro, e elas voltam.' : ' enterrada. Um erro, e ela volta.') : 'Acerte 3 vezes seguidas o mesmo tipo para enterrar a primeira.'; })(),
-      tombs: TYPES.filter((t) => t === 'Desconfiança à toa' || FS.some((f) => f.k === t)).map((name) => { const d = (this.mem.dead || {})[name], n = Math.min(2, (this.mem.st || {})[name] || 0); return { name, top: d ? 'Aqui jaz' : 'Ainda viva', sub: d ? 'Não te pega mais' : (n === 2 ? 'Falta 1 acerto' : 'Faltam ' + (3 - n) + ' seguidos'), look: d ? 'background: #e9e1c8; color: #14213d' : 'background: transparent; color: #d5def5; border: 2.5px dashed #6f7fa8' }; }),
+      graveText: (() => { const n = Object.keys(this.mem.dead).length; return n ? n + (n > 1 ? ' enterradas.' : ' enterrada.') + ' Errou uma, aquele tipo volta.' : 'Acerte 3 frases seguidas do mesmo tipo, em 2 dias diferentes, para enterrar a primeira.'; })(),
+      tombs: TYPES.filter((t) => t === 'Desconfiança à toa' || FS.some((f) => f.k === t)).map((name) => { const d = this.mem.dead[name], n = Math.min(3, (this.mem.tp[name] || []).length); return { name, top: d ? 'Aqui jaz' : 'Ainda viva', sub: d ? 'Quieta. Por enquanto.' : n === 3 ? 'Volte amanhã para enterrar' : n === 2 ? 'Falta 1 seguida' : 'Faltam ' + (3 - n) + ' seguidas', look: d ? 'background: #e9e1c8; color: #14213d' : 'background: transparent; color: #d5def5; border: 2.5px dashed #6f7fa8' }; }),
       eveView: s.phase === 'eve', eveTitle: s.eveDone ? (s.beg > 1 ? 'Não. Boa noite.' : 'Chega. Vá dormir.') : 'Amanhã é a prova.',
       eveText: s.eveDone ? 'O que você sabe já está aí. Separe o documento, a caneta e o caminho até o local.' : 'Hoje são só três, das fáceis. Sem relógio e sem a Banquinha.',
       eveLabel: s.eveDone ? 'Só mais uma?' : 'Fazer as três', eveBtn: s.eveDone ? '#22335c' : '#ffe11a', eveBtnInk: s.eveDone ? '#ffffff' : '#14213d', eveBack: 'Voltar',
       eveGo: () => { if (s.eveDone) { this.setState({ beg: s.beg + 2 }); return; } this.begin(3, undefined, true); },
-      seeEve: () => this.setState({ phase: 'eve', eveDone: false, beg: 0 }),
+      
       examDay: this.mem.examDay || '', setDay: (e) => { this.mem.examDay = e.target.value; this.save(); this.forceUpdate(); },
       loud: !this.mem.quiet, loudStyle: sw(!this.mem.quiet), flipQuiet: () => { this.mem.quiet = !this.mem.quiet; this.save(); this.forceUpdate(); },
       calm: !!this.mem.calm, big2: !!this.mem.big, snd: s.sound,
       calmStyle: sw(this.mem.calm), big2Style: sw(this.mem.big), sndStyle: sw(s.sound),
       flipCalm: () => { this.mem.calm = !this.mem.calm; this.save(); this.forceUpdate(); },
       flipBig: () => { this.mem.big = !this.mem.big; this.save(); this.forceUpdate(); },
-      hours: [['Não', 0], ['7h', 7], ['12h', 12], ['20h', 20]].map(([name, h]) => { const on = (this.mem.hour || 0) === h; return { name, on, bg: on ? '#14213d' : '#f3ebd4', ink: on ? '#ffffff' : '#14213d', pick: () => { this.mem.hour = h; this.save(); this.forceUpdate(); } }; }),
-      restore: () => this.setState({ note: 'No app da Play Store, este botão devolve o que você já pagou, em qualquer celular seu.' }),
-      wipe: () => { this.mem = { h: {}, back: [], best: 0, day: '', exam: this.mem.exam, sound: true, examDay: this.mem.examDay }; this.save(); this.setState({ sound: true, note: 'Pronto. Seu histórico foi apagado deste aparelho.' }); },
-      repText: (this.mem.rep || []).length ? 'Erros que você anotou: ' + this.mem.rep.join(' / ') : 'Achou algo errado numa frase? Toque em "Achei um erro" depois de responder.',
-      buy: () => { this.sfx('certo', 3); this.setState({ bought: true }); },
-      buyNote: s.bought ? 'Protótipo: nada foi cobrado.' : 'Sem assinatura. Acesso por 12 meses.'
+      wipeLabel: s.sure ? 'Tocar de novo para apagar' : 'Apagar meus dados',
+      wipe: () => {
+        clearTimeout(this.st);
+        if (s.sure && Date.now() - this.sureAt < 500) return;
+        if (!s.sure) { this.sureAt = Date.now(); this.setState({ sure: true, note: '' }); this.st = setTimeout(() => this.setState({ sure: false }), 5000); return; }
+        const m = this.mem, z = this.zero(); for (const k of ['sound', 'quiet', 'big', 'calm', 'exam']) z[k] = m[k];
+        this.mem = z; this.save(); this.setState({ sure: false, note: 'Pronto. Seu progresso foi apagado deste aparelho.' });
+      }
     };
   }
 }
@@ -664,20 +780,21 @@ function casa(p,novos){
 let marcado=0,chave='';
 function agenda(){if(!marcado){marcado=1;queueMicrotask(()=>{marcado=0;desenha()})}}
 function desenha(){
-  const v=C.renderVals(),s=C.state,k=s.phase+'/'+s.i+'/'+(s.ans===null);
+  const v=C.renderVals(),s=C.state,k=s.phase+'/'+(s.aba||'')+'/'+s.i+'/'+(s.ans===null);
   const novos=[...T.childNodes].flatMap(n=>faz(n,v)).filter(n=>n.nodeType===1);
-  if(k!==chave){const f=document.activeElement;chave=k;R.replaceChildren(...novos);if(f&&f!==document.body)R.focus({preventScroll:true})}
+  if(k!==chave){trava=performance.now()+450;const f=document.activeElement;chave=k;R.replaceChildren(...novos);if(f&&f!==document.body)R.focus({preventScroll:true})}
   else casa(R,novos)
 }
-for(const t of ['click','change'])R.addEventListener(t,e=>{for(let n=e.target;n&&n!==R;n=n.parentNode){const h=n._h&&n._h[t];if(h){h(e);return}}});
+let trava=0;
+for(const t of ['click','change'])R.addEventListener(t,e=>{if(t==='click'&&performance.now()<trava)return;for(let n=e.target;n&&n!==R;n=n.parentNode){const h=n._h&&n._h[t];if(h){h(e);return}}});
 function mede(){
   const V=window.visualViewport,w=innerWidth,h=Math.min(innerHeight,document.documentElement.clientHeight||1e9,V&&V.scale===1?V.height:1e9),larg=Math.min(w,h*.62>390?h*.62:w,520),k=Math.min(larg/390,h/790);
   R.style.width=larg/k+'px';R.style.height=h/k+'px';R.style.transform='scale('+k+')';R.style.left=(w-larg)/2+'px'
 }
 addEventListener('resize',mede);addEventListener('load',()=>{mede();setTimeout(mede,400)});if(window.visualViewport)visualViewport.addEventListener('resize',mede);
 /* botao voltar do celular: devolve true se o app cuidou */
-window.voltar=()=>{if(C.state.phase==='intro')return false;clearInterval(C.iv);clearInterval(C.up);C.setState({phase:'intro',note:''});return true};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&C.ac)C.ac.suspend()});
+window.voltar=()=>C.voltar();window.pausa=()=>C.pausa();window.volta=()=>C.volta();
+document.addEventListener('visibilitychange',()=>{document.hidden?C.pausa():C.volta()});
 const C=new Component({});mede();desenha();
 </script>
 </body>
